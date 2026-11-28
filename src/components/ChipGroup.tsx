@@ -8,7 +8,10 @@ interface ChipGroupProps<T extends string> {
     onChange: (value: T) => void;
 }
 
-// A single-choice filter built on native radio buttons, so arrow keys work out of the box.
+/**
+ * Фільтр з одним варіантом вибору у вигляді «чипів». Побудований на нативних radio-кнопках,
+ * тому стрілки клавіатури, фокус і скрінрідери працюють без додаткового коду.
+ */
 export function ChipGroup<T extends string>({ label, value, options, onChange }: ChipGroupProps<T>) {
     const name = useId();
 

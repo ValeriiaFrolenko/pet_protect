@@ -24,10 +24,12 @@ function pickMessage(messages: Messages, error: unknown): string {
     return messages[kind];
 }
 
+/** Зрозуміле повідомлення про помилку збереження чи видалення в адмінці. */
 export function describeAdminError(error: unknown): string {
     return pickMessage(SAVE_MESSAGES, error);
 }
 
+/** Зрозуміле повідомлення про помилку при ухваленні рішення за заявкою. */
 export function describeDecisionError(error: unknown): string {
     return pickMessage(DECISION_MESSAGES, error);
 }

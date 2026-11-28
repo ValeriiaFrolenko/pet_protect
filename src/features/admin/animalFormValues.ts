@@ -7,6 +7,10 @@ export const DESCRIPTION_MAX_LENGTH = 2000;
 
 const AGE_PATTERN = /^\d{1,3}$/;
 
+/**
+ * Значення полів форми тварини. Усе зберігається рядками, як у HTML-полях; у числа вік
+ * перетворює `toAnimalInput`.
+ */
 export interface AnimalFormValues {
     name: string;
     species: Species;
@@ -18,8 +22,10 @@ export interface AnimalFormValues {
 }
 
 export type AnimalFormField = 'name' | 'breed' | 'ageMonths' | 'description';
+/** Помилки за назвою поля. Немає ключа — поле коректне. */
 export type AnimalFormErrors = Partial<Record<AnimalFormField, string>>;
 
+/** Початкові значення форми нової тварини. */
 export const EMPTY_ANIMAL_FORM: AnimalFormValues = {
     name: '',
     species: 'dog',
@@ -30,6 +36,7 @@ export const EMPTY_ANIMAL_FORM: AnimalFormValues = {
     description: '',
 };
 
+/** Перетворює тварину з бази на значення полів форми. */
 export function animalToFormValues(animal: Animal): AnimalFormValues {
     return {
         name: animal.name,
@@ -42,6 +49,10 @@ export function animalToFormValues(animal: Animal): AnimalFormValues {
     };
 }
 
+/**
+ * Перевіряє форму. Повертає помилки за полями; порожній об'єкт означає, що форму можна
+ * зберігати.
+ */
 export function validateAnimalForm(values: AnimalFormValues): AnimalFormErrors {
     const errors: AnimalFormErrors = {};
     const name = values.name.trim();
@@ -68,6 +79,10 @@ export function validateAnimalForm(values: AnimalFormValues): AnimalFormErrors {
     return errors;
 }
 
+/**
+ * Перетворює значення форми на дані для запису в базу (обрізає пробіли, порожнє → `null`, вік
+ * → число). Викликати лише після успішної валідації.
+ */
 export function toAnimalInput(values: AnimalFormValues, photoUrl: string): AnimalInput {
     const breed = values.breed.trim();
     const age = values.ageMonths.trim();

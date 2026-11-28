@@ -5,11 +5,16 @@ import { Pagination } from '../components/Pagination';
 import { CatalogFilters } from '../features/catalog/CatalogFilters';
 import { CatalogGrid } from '../features/catalog/CatalogGrid';
 import { FILTER_DEFAULTS } from '../features/catalog/catalogOptions';
-import { buildCatalogPage, hasActiveFilters } from '../features/catalog/catalogQuery';
+import { filterAndSortAnimals, hasActiveFilters } from '../features/catalog/catalogQuery';
 import { useCatalogParams } from '../features/catalog/useCatalogParams';
 import { useAnimals } from '../hooks/useAnimals';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { paginate } from '../lib/paginate';
 
+/**
+ * Каталог тварин: пошук, фільтри, сортування, клієнтська пагінація по 10. Параметри живуть в
+ * URL.
+ */
 export function CatalogPage() {
     useDocumentTitle('Animals');
 
@@ -17,13 +22,18 @@ export function CatalogPage() {
     const { params, updateParams } = useCatalogParams();
     const resultsRef = useRef<HTMLDivElement>(null);
 
-    const catalog = useMemo(
-        () => (data ? buildCatalogPage(data, params) : null),
-        [data, params],
-    );
+    const { search, species, status, sort, page } = params;
 
-    const handlePageChange = (page: number) => {
-        updateParams({ page });
+    // Дві окремі стадії: фільтрація з сортуванням не залежить від номера сторінки,
+    // тому перехід на іншу сторінку лише нарізає готовий список.
+    const filtered = useMemo(
+        () => (data ? filterAndSortAnimals(data, { search, species, status, sort }) : null),
+        [data, search, species, status, sort],
+    );
+    const catalog = useMemo(() => (filtered ? paginate(filtered, page) : null), [filtered, page]);
+
+    const handlePageChange = (nextPage: number) => {
+        updateParams({ page: nextPage });
         resultsRef.current?.scrollIntoView({ block: 'start' });
     };
 

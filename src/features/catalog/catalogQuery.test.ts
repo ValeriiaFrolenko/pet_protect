@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { AnimalListItem } from '../../types/animal';
 import {
     buildCatalogPage,
+    filterAndSortAnimals,
     hasActiveFilters,
     PAGE_SIZE,
     type CatalogParams,
@@ -171,5 +172,38 @@ describe('hasActiveFilters', () => {
         expect(hasActiveFilters(makeParams({ search: 'rex' }))).toBe(true);
         expect(hasActiveFilters(makeParams({ species: 'cat' }))).toBe(true);
         expect(hasActiveFilters(makeParams({ status: 'adopted' }))).toBe(true);
+    });
+});
+
+describe('filterAndSortAnimals', () => {
+    it('does not depend on the page number', () => {
+        const animals = makeMany(25);
+
+        expect(filterAndSortAnimals(animals, makeParams({ page: 1 }))).toEqual(
+            filterAndSortAnimals(animals, makeParams({ page: 3 })),
+        );
+    });
+
+    it('returns the whole filtered list, not just one page', () => {
+        expect(filterAndSortAnimals(makeMany(25), makeParams())).toHaveLength(25);
+    });
+
+    it('is the first stage of buildCatalogPage', () => {
+        const animals = makeMany(25);
+        const params = makeParams({ sort: 'name', page: 2 });
+        const all = filterAndSortAnimals(animals, params);
+
+        expect(buildCatalogPage(animals, params).items).toEqual(all.slice(10, 20));
+    });
+
+    it('sorts Ukrainian names by the Ukrainian alphabet', () => {
+        const animals = ['Їжак', 'Іра', 'Зоя', 'Аня'].map((name, index) =>
+            makeAnimal({ id: index + 1, name }),
+        );
+        const names = filterAndSortAnimals(animals, makeParams({ sort: 'name' })).map(
+            (animal) => animal.name,
+        );
+
+        expect(names).toEqual(['Аня', 'Зоя', 'Іра', 'Їжак']);
     });
 });

@@ -13,6 +13,7 @@ const REASONS = [
     },
 ];
 
+/** Блок «Чому це важливо» з трьох карток. */
 export function WhyItMatters() {
     return (
         <section className="why">

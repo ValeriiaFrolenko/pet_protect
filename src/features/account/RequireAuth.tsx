@@ -3,6 +3,7 @@ import { LoadingState } from '../../components/LoadingState';
 import { SignInButton } from '../auth/SignInButton';
 import { useAuth } from '../auth/useAuth';
 
+/** Маршрут лише для авторизованих: показує сторінку входу, поки користувач не ввійшов. */
 export function RequireAuth() {
     const { user, isLoading } = useAuth();
 

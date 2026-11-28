@@ -6,6 +6,7 @@ const LIST_COLUMNS =
     'id, name, species, breed, age_months, sex, photo_url, status, created_at';
 const DETAIL_COLUMNS = `${LIST_COLUMNS}, description`;
 
+/** Усі тварини для списків (без довгого опису, щоб відповідь була легшою). */
 export async function fetchAnimals(): Promise<AnimalListItem[]> {
     const { data, error } = await supabase
         .from('animals')
@@ -19,6 +20,7 @@ export async function fetchAnimals(): Promise<AnimalListItem[]> {
     return data as AnimalListItem[];
 }
 
+/** Тварина з описом за `id`. Якщо немає — помилка `not_found`. */
 export async function fetchAnimalById(id: number): Promise<Animal> {
     const { data, error } = await supabase
         .from('animals')

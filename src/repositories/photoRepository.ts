@@ -5,6 +5,10 @@ import { buildPhotoPath, type PhotoFolder } from '../lib/photo';
 const BUCKET = 'photos';
 const CACHE_SECONDS = '31536000';
 
+/**
+ * Завантажує фото у сховище й повертає публічну адресу. Кеш — рік, бо ім'я файлу унікальне й
+ * ніколи не перезаписується.
+ */
 export async function uploadPhoto(folder: PhotoFolder, file: File): Promise<string> {
     const path = buildPhotoPath(folder, file.type);
 

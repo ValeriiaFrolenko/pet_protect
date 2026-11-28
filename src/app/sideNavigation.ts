@@ -1,7 +1,7 @@
 import type { NavItem } from './navigation';
 
-// The side menu is a catalog navigator: it only holds filter combinations.
-// Site sections (Home, Events, Gallery, Contacts) live in the main menu.
+// Ліве меню — навігатор по каталогу: у ньому лише комбінації фільтрів.
+// Розділи сайту (Home, Events, Gallery, Contacts) лежать у головному меню.
 const SPECIES: readonly { label: string; value: string }[] = [
     { label: 'Dogs', value: 'dog' },
     { label: 'Cats', value: 'cat' },
@@ -19,6 +19,7 @@ function statusGroup(label: string, status: string): NavItem {
     };
 }
 
+/** Ліве багаторівневе меню (3 рівні): «Find a pet» → статус → вид тварини. */
 export const SIDE_NAV: readonly NavItem[] = [
     {
         label: 'Find a pet',

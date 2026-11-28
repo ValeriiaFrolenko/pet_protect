@@ -5,6 +5,7 @@ import type { ShelterEvent } from '../types/event';
 
 const COLUMNS = 'id, title, description, starts_at, location, lat, lng, cover_url, created_at';
 
+/** Додає подію. */
 export async function createEvent(input: EventInput): Promise<ShelterEvent> {
     const { data, error } = await supabase.from('events').insert(input).select(COLUMNS).single();
 
@@ -15,6 +16,7 @@ export async function createEvent(input: EventInput): Promise<ShelterEvent> {
     return data as ShelterEvent;
 }
 
+/** Оновлює подію за `id`. */
 export async function updateEvent(id: number, input: EventInput): Promise<ShelterEvent> {
     const { data, error } = await supabase
         .from('events')
@@ -30,6 +32,7 @@ export async function updateEvent(id: number, input: EventInput): Promise<Shelte
     return data as ShelterEvent;
 }
 
+/** Видаляє подію. */
 export async function deleteEvent(id: number): Promise<void> {
     const { data, error } = await supabase.from('events').delete().eq('id', id).select('id');
 

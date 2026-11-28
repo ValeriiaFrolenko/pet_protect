@@ -1,20 +1,44 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/layout/Layout';
+import { RequireAuth } from './features/account/RequireAuth';
 import { AdminLayout } from './features/admin/AdminLayout';
 import { AdminRoute } from './features/admin/AdminRoute';
-import { RequireAuth } from './features/account/RequireAuth';
-import { AdminAnimalsPage } from './pages/admin/AdminAnimalsPage';
-import { AdminEventsPage } from './pages/admin/AdminEventsPage';
-import { AdminRequestsPage } from './pages/admin/AdminRequestsPage';
-import { MyRequestsPage } from './pages/account/MyRequestsPage';
-import { CatalogPage } from './pages/CatalogPage';
-import { ContactsPage } from './pages/ContactsPage';
-import { EventsPage } from './pages/EventsPage';
-import { GalleryPage } from './pages/GalleryPage';
+import { lazyNamed } from './lib/lazyNamed';
 import { HomePage } from './pages/HomePage';
-import { AnimalPage } from './pages/AnimalPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
+// Головна, 404 і «охоронці» маршрутів (RequireAuth, AdminRoute) крихітні й потрібні одразу,
+// тому підключені статично: так не виникає ланцюжка з кількох послідовних завантажень чанків.
+// Решта сторінок завантажується за потреби, тож початковий бандл не містить ні каталогу,
+// ні адмінки (форми, таблиці).
+const CatalogPage = lazyNamed(() => import('./pages/CatalogPage'), 'CatalogPage');
+const AnimalPage = lazyNamed(() => import('./pages/AnimalPage'), 'AnimalPage');
+const EventsPage = lazyNamed(() => import('./pages/EventsPage'), 'EventsPage');
+const GalleryPage = lazyNamed(() => import('./pages/GalleryPage'), 'GalleryPage');
+const ContactsPage = lazyNamed(() => import('./pages/ContactsPage'), 'ContactsPage');
+const MyRequestsPage = lazyNamed(
+    () => import('./pages/account/MyRequestsPage'),
+    'MyRequestsPage',
+);
+
+// Сторінки адмінки потрібні лише адміністраторам, тому кожна — окремий чанк.
+const AdminAnimalsPage = lazyNamed(
+    () => import('./pages/admin/AdminAnimalsPage'),
+    'AdminAnimalsPage',
+);
+const AdminEventsPage = lazyNamed(
+    () => import('./pages/admin/AdminEventsPage'),
+    'AdminEventsPage',
+);
+const AdminRequestsPage = lazyNamed(
+    () => import('./pages/admin/AdminRequestsPage'),
+    'AdminRequestsPage',
+);
+
+/**
+ * Схема маршрутів застосунку. Усі сторінки рендеряться всередині `Layout`
+ * (шапка, меню, хлібні крихти), а `Suspense` для lazy-сторінок розташований у ньому.
+ */
 function App() {
     return (
         <Routes>

@@ -10,10 +10,11 @@ interface SideNavItemProps {
     search: string;
 }
 
+/** Пункт лівого меню з вкладеними пунктами. Відступ кожного рівня задає CSS-змінна `--depth`. */
 export function SideNavItem({ item, depth, pathname, search }: SideNavItemProps) {
     const groupId = useId();
-    // Until the user toggles a group by hand, the top level is open, and so is any group
-    // that contains the current page.
+    // Поки користувач не перемкнув групу вручну: верхній рівень відкритий,
+    // так само відкрита кожна група, всередині якої поточна сторінка.
     const [manualOpen, setManualOpen] = useState<boolean | undefined>(undefined);
 
     const children = item.children ?? [];

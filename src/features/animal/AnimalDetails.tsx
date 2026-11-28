@@ -7,6 +7,10 @@ import { NotFoundPage } from '../../pages/NotFoundPage';
 import { ShareButtons } from '../share/ShareButtons';
 import { AnimalActions } from './AnimalActions';
 
+/**
+ * Сторінка тварини: фото, опис, дії, шаринг. Обробляє завантаження, «не знайдено» (404) і
+ * мережеву помилку з повтором.
+ */
 export function AnimalDetails({ id }: { id: number }) {
     const { data: animal, isPending, isError, error, refetch } = useAnimal(id);
 

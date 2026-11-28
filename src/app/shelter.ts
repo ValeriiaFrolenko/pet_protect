@@ -1,4 +1,7 @@
-// Replace these placeholder values with the real shelter data.
+/**
+ * Дані притулку: назва, контакти, години роботи, координати для карти.
+ * Це тестові значення. Перед здачею замініть їх на справжні.
+ */
 export const SHELTER = {
     name: 'Pet Protect Shelter',
     address: 'Khreshchatyk St, Kyiv, Ukraine',

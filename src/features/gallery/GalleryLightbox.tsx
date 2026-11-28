@@ -11,6 +11,10 @@ interface GalleryLightboxProps {
     onClose: () => void;
 }
 
+/**
+ * Перегляд фото у вікні: кнопки «Previous / Next», стрілки клавіатури, перехід на профіль
+ * тварини.
+ */
 export function GalleryLightbox({ items, index, onIndexChange, onClose }: GalleryLightboxProps) {
     const item = index === null ? null : (items[index] ?? null);
 
@@ -21,7 +25,7 @@ export function GalleryLightbox({ items, index, onIndexChange, onClose }: Galler
         }
     };
 
-    // Focus may be anywhere in the dialog, so the arrow keys are handled on the document.
+    // Фокус може бути де завгодно всередині діалогу, тому стрілки ловимо на рівні document.
     const handleArrowKey = useEffectEvent((event: KeyboardEvent) => {
         if (event.key === 'ArrowLeft') {
             show(-1);

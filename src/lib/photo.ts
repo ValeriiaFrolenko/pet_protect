@@ -1,5 +1,7 @@
+/** Максимальний розмір фото: 5 МБ. */
 export const PHOTO_MAX_BYTES = 5 * 1024 * 1024;
 
+/** Папка у сховищі фото. */
 export type PhotoFolder = 'animals' | 'events';
 
 const EXTENSIONS: Readonly<Record<string, string>> = {
@@ -8,8 +10,10 @@ const EXTENSIONS: Readonly<Record<string, string>> = {
     'image/webp': 'webp',
 };
 
+/** Значення атрибута `accept` для поля вибору файлу. */
 export const PHOTO_ACCEPT = Object.keys(EXTENSIONS).join(',');
 
+/** Перевіряє тип (JPEG, PNG, WebP) і розмір файлу. Повертає текст помилки або `null`. */
 export function validatePhotoFile(file: Pick<File, 'type' | 'size'>): string | null {
     if (!(file.type in EXTENSIONS)) {
         return 'Use a JPEG, PNG or WebP image.';
@@ -22,8 +26,12 @@ export function validatePhotoFile(file: Pick<File, 'type' | 'size'>): string | n
     return null;
 }
 
-// A chosen file is always checked. Without one, the record must already have a photo
-// when a photo is required.
+/**
+ * Перевіряє фото у формі. Обраний файл перевіряється завжди. Якщо файл не обрано,
+ * а фото обов'язкове, у запису вже має бути збережене фото.
+ *
+ * @returns Текст помилки або `null`, якщо все гаразд.
+ */
 export function validatePhoto(
     file: Pick<File, 'type' | 'size'> | null,
     hasCurrentPhoto: boolean,
@@ -36,6 +44,10 @@ export function validatePhoto(
     return isRequired && !hasCurrentPhoto ? 'Choose a photo.' : null;
 }
 
+/**
+ * Будує унікальний шлях файлу у сховищі: `папка/uuid.розширення`. Унікальність виключає
+ * перезапис чужих фото.
+ */
 export function buildPhotoPath(
     folder: PhotoFolder,
     mimeType: string,

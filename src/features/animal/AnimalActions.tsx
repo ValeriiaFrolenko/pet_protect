@@ -4,6 +4,10 @@ import type { Animal } from '../../types/animal';
 import { AdoptionAction } from './AdoptionAction';
 import { SponsorshipAction } from './SponsorshipAction';
 
+/**
+ * Блок дій з твариною: для гостя — запрошення увійти, для користувача — усиновлення і
+ * спонсорство.
+ */
 export function AnimalActions({ animal }: { animal: Animal }) {
     const { user, isLoading } = useAuth();
 

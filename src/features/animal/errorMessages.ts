@@ -31,14 +31,17 @@ function pickMessage(messages: Messages, error: unknown): string {
     return messages[kind];
 }
 
+/** Повідомлення про помилку при надсиланні заявки на усиновлення. */
 export function describeAdoptionError(error: unknown): string {
     return pickMessage(ADOPTION_MESSAGES, error);
 }
 
+/** Повідомлення про помилку при скасуванні заявки. */
 export function describeAdoptionCancelError(error: unknown): string {
     return pickMessage(ADOPTION_CANCEL_MESSAGES, error);
 }
 
+/** Повідомлення про помилку операцій зі спонсорством. */
 export function describeSponsorshipError(error: unknown): string {
     return pickMessage(SPONSORSHIP_MESSAGES, error);
 }

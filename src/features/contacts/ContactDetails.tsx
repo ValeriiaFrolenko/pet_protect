@@ -1,6 +1,7 @@
 import { SHELTER } from '../../app/shelter';
 import { toMailHref, toOpenStreetMapHref, toTelHref } from '../../lib/contacts';
 
+/** Адреса, телефон, email і години роботи притулку. */
 export function ContactDetails() {
     const { lat, lng } = SHELTER.location;
 

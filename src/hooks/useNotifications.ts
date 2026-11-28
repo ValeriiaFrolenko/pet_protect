@@ -10,10 +10,12 @@ import { useAuth } from '../features/auth/useAuth';
 import type { AppError } from '../lib/errors';
 import type { AppNotification } from '../types/notification';
 
+/** Ключі кешу сповіщень. */
 export const notificationsKeys = {
     mine: (userId: string | undefined) => ['notifications', userId] as const,
 };
 
+/** Сповіщення користувача, кількість непрочитаних і підписка на нові через Realtime. */
 export function useNotifications() {
     const { user } = useAuth();
     const queryClient = useQueryClient();
@@ -25,8 +27,8 @@ export function useNotifications() {
         enabled: Boolean(user),
     });
 
-    // New rows arrive through Realtime, so other open tabs and the admin's
-    // own session see the badge update without a page reload.
+    // Нові рядки приходять через Supabase Realtime, тому лічильник на дзвіночку
+    // оновлюється в усіх відкритих вкладках без перезавантаження сторінки.
     useEffect(() => {
         if (!userId) {
             return;
@@ -61,6 +63,7 @@ export function useNotifications() {
     };
 }
 
+/** Позначає одне сповіщення прочитаним. */
 export function useMarkNotificationRead() {
     const { user } = useAuth();
     const queryClient = useQueryClient();
@@ -73,6 +76,7 @@ export function useMarkNotificationRead() {
     });
 }
 
+/** Позначає всі сповіщення прочитаними. */
 export function useMarkAllNotificationsRead() {
     const { user } = useAuth();
     const queryClient = useQueryClient();

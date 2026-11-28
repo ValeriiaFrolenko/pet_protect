@@ -3,10 +3,15 @@ import { useEffect, useEffectEvent, useState } from 'react';
 const DEFAULT_DELAY_MS = 300;
 
 /**
- * Keeps a local draft of a text input so typing stays instant, and passes the
- * value to `onCommit` only after the user stops typing for `delayMs`.
- * When the external `value` changes (for example, filters are reset),
- * the draft follows it.
+ * Хук для поля пошуку: зберігає локальну чернетку тексту, тож набирання лишається миттєвим,
+ * а наверх (в URL, у запит) значення передається через `delayMs` після останнього символу.
+ * Це «debounce»: без нього кожна літера перераховувала б увесь список.
+ * Якщо зовнішнє `value` змінилося (наприклад, фільтри скинули), чернетка наздоганяє його.
+ *
+ * @param value - Поточне «офіційне» значення (з URL).
+ * @param onCommit - Викликається, коли користувач на `delayMs` припинив друкувати.
+ * @param delayMs - Затримка в мілісекундах, за замовчуванням 300.
+ * @returns Пара `[чернетка, змінитиЧернетку]`, як у `useState`.
  */
 export function useDebouncedInput(
     value: string,

@@ -8,6 +8,7 @@ import { pickUpcomingEvents } from './homeSelectors';
 
 const UPCOMING_COUNT = 3;
 
+/** Блок найближчих подій на головній. */
 export function UpcomingEvents() {
     const { data, isPending, isError, error, refetch } = useEvents();
     const [now] = useState(() => new Date());

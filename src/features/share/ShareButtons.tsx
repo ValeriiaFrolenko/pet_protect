@@ -9,6 +9,10 @@ const COPY_MESSAGES: Readonly<Record<CopyState, string>> = {
     failed: 'Could not copy the link',
 };
 
+/**
+ * Кнопки шарингу у Facebook, Telegram, X та «Copy link». Результат копіювання озвучується
+ * через `role="status"`.
+ */
 export function ShareButtons({ url, title }: ShareContent) {
     const [copyState, setCopyState] = useState<CopyState>('idle');
 
@@ -17,7 +21,7 @@ export function ShareButtons({ url, title }: ShareContent) {
             await navigator.clipboard.writeText(url);
             setCopyState('copied');
         } catch {
-            // The Clipboard API is missing on insecure origins and can be denied by the browser.
+            // Clipboard API недоступний на незахищених (не HTTPS) адресах і може бути заборонений браузером.
             setCopyState('failed');
         }
     };

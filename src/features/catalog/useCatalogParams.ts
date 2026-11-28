@@ -10,6 +10,11 @@ function parseEnum<T extends string>(value: string | null, allowed: readonly T[]
     return allowed.find((item) => item === value) ?? null;
 }
 
+/**
+ * Читає параметри каталогу з URL і дає функцію їх оновлення. Значення в URL перевіряються за
+ * списком дозволених, тож сміття в адресі не ламає сторінку. Пошук оновлюється через
+ * `replace`, щоб кожна літера не засмічувала історію браузера.
+ */
 export function useCatalogParams() {
     const [searchParams, setSearchParams] = useSearchParams();
 

@@ -4,12 +4,16 @@ import { SIDE_NAV } from '../../app/sideNavigation';
 import { useStoredFlag } from '../../hooks/useStoredFlag';
 import { SideNavItem } from './SideNavItem';
 
+/**
+ * Ліве меню. На широких екранах — колонка завширшки 256 px (її можна згорнути), на вузьких —
+ * випадна панель. Прокручується лише сама панель меню.
+ */
 export function SideNav() {
     const { pathname, search } = useLocation();
     const panelId = useId();
-    // Only used on narrow screens, where the menu collapses into a panel.
+    // Лише для вузьких екранів, де меню згортається в панель.
     const [isOpen, setIsOpen] = useState(false);
-    // Only used on wide screens, where the menu is a column that can be folded away.
+    // Лише для широких екранів, де меню — колонка, яку можна згорнути. Вибір зберігається в localStorage.
     const [isCollapsed, toggleCollapsed] = useStoredFlag('pet-protect.side-nav-collapsed');
 
     const handlePanelClick = (event: MouseEvent<HTMLElement>) => {

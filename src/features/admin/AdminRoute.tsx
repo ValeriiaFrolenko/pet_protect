@@ -6,8 +6,11 @@ import { useIsAdmin } from '../../hooks/useIsAdmin';
 import { SignInButton } from '../auth/SignInButton';
 import { useAuth } from '../auth/useAuth';
 
-// This guard only decides what the interface shows.
-// Access to the data is enforced by Row Level Security policies in the database.
+/**
+ * Охоронець адмінських маршрутів. Він лише вирішує, що показати в інтерфейсі.
+ * Доступ до самих даних забезпечують політики Row Level Security у базі даних,
+ * тому обійти цей компонент у браузері нічого не дасть.
+ */
 export function AdminRoute() {
     const { user, isLoading: isAuthLoading } = useAuth();
     const { isAdmin, isLoading, isError, error, refetch } = useIsAdmin();

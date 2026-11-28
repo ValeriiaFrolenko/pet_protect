@@ -7,6 +7,10 @@ function AnimalCrumbLabel({ id, fallback }: { id: number; fallback: string }) {
     return <>{data?.name ?? fallback}</>;
 }
 
+/**
+ * Хлібні крихти. Для сторінки тварини підставляє її ім'я (з кешу запиту). Для головної та
+ * сторінок без крихт нічого не показує.
+ */
 export function Breadcrumbs() {
     const { pathname } = useLocation();
     const crumbs = buildCrumbs(pathname);

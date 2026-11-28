@@ -3,6 +3,7 @@ import { useCancelAdoptionRequest } from '../../hooks/useAdoption';
 import type { AdoptionRequest } from '../../types/adoption';
 import { describeAdoptionCancelError } from './errorMessages';
 
+/** Стан «заявку надіслано» з можливістю скасувати її (після підтвердження). */
 export function PendingAdoptionRequest({ request }: { request: AdoptionRequest }) {
     const cancel = useCancelAdoptionRequest();
 

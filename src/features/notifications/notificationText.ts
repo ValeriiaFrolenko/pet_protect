@@ -1,5 +1,6 @@
 import type { AppNotification } from '../../types/notification';
 
+/** Текст сповіщення («запит схвалено / відхилено»). */
 export function describeNotification(notification: AppNotification): string {
     const name = notification.animal?.name ?? 'the animal';
 
@@ -8,6 +9,7 @@ export function describeNotification(notification: AppNotification): string {
         : `Your request for ${name} was declined.`;
 }
 
+/** Повертає копію списку, найновіші сповіщення першими. */
 export function sortByNewestFirst(
     notifications: readonly AppNotification[],
 ): AppNotification[] {

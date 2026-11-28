@@ -1,3 +1,4 @@
+/** Спонсорство тварини. `active = false` — скасоване. */
 export interface Sponsorship {
     id: number;
     animal_id: number;
@@ -7,6 +8,7 @@ export interface Sponsorship {
     created_at: string;
 }
 
+/** Дані для створення спонсорства. */
 export interface CreateSponsorshipInput {
     animalId: number;
     monthlyAmount: number;

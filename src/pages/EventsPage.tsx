@@ -6,6 +6,7 @@ import { splitEvents } from '../features/events/splitEvents';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useEvents } from '../hooks/useEvents';
 
+/** Події: майбутні й минулі. */
 export function EventsPage() {
     useDocumentTitle('Events');
 

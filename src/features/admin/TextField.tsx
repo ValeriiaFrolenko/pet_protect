@@ -12,6 +12,10 @@ interface TextFieldProps {
     autoFocus?: boolean;
 }
 
+/**
+ * Поле форми (звичайне або багаторядкове) з підписом і повідомленням про помилку, пов'язаним
+ * через `aria-describedby`.
+ */
 export function TextField({
     label,
     value,

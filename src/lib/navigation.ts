@@ -1,6 +1,6 @@
 import type { NavItem } from '../app/navigation';
 
-// Parameters that change how a page is displayed, not which page it is.
+// Параметри, що змінюють лише вигляд сторінки, а не саму сторінку (їх ігноруємо при порівнянні пунктів меню).
 const DISPLAY_PARAMS: readonly string[] = ['page', 'q', 'sort'];
 
 function significantParams(params: URLSearchParams): string {
@@ -11,6 +11,10 @@ function significantParams(params: URLSearchParams): string {
         .join('&');
 }
 
+/**
+ * Чи відповідає пункт меню поточній адресі. Параметри, що лише змінюють вигляд (`page`, `q`,
+ * `sort`), ігноруються: після переходу на 2-гу сторінку пункт лишається активним.
+ */
 export function isNavItemActive(to: string, pathname: string, search: string): boolean {
     const [targetPath = '', targetQuery = ''] = to.split('?');
 
@@ -24,6 +28,10 @@ export function isNavItemActive(to: string, pathname: string, search: string): b
     );
 }
 
+/**
+ * Чи є активним сам пункт або будь-який із вкладених. За цим група в лівому меню розкривається
+ * автоматично.
+ */
 export function containsActiveItem(item: NavItem, pathname: string, search: string): boolean {
     return (
         isNavItemActive(item.to, pathname, search) ||

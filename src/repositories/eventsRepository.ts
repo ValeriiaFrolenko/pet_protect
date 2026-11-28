@@ -4,6 +4,7 @@ import type { ShelterEvent } from '../types/event';
 
 const COLUMNS = 'id, title, description, starts_at, location, lat, lng, cover_url, created_at';
 
+/** Усі події, за зростанням дати. */
 export async function fetchEvents(): Promise<ShelterEvent[]> {
     const { data, error } = await supabase
         .from('events')

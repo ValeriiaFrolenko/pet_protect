@@ -12,7 +12,10 @@ interface ConfirmButtonProps {
     onConfirm: () => void;
 }
 
-// A destructive action that runs only after the user confirms it in a dialog.
+/**
+ * Кнопка небезпечної дії (видалення, скасування). Саму дію виконує лише після того,
+ * як користувач підтвердить її в модальному вікні, тож випадковий клік нічого не зламає.
+ */
 export function ConfirmButton({
     label,
     pendingLabel,

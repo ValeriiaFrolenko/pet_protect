@@ -6,14 +6,17 @@ import type { AppError } from '../lib/errors';
 import type { AnimalInput } from '../types/admin';
 import type { Animal } from '../types/animal';
 
+/** Ключ кешу адмінського списку тварин. */
 export const adminAnimalsKey = [...animalsKeys.all, 'admin'] as const;
 
+/** Дані для збереження тварини: `id` (або `null` для нової), поля і необов'язкове нове фото. */
 export interface SaveAnimalRequest {
     id: number | null;
     input: AnimalInput;
     photo: File | null;
 }
 
+/** Повний список тварин для адмінки (з описом). */
 export function useAdminAnimals() {
     return useQuery<Animal[], AppError>({
         queryKey: adminAnimalsKey,
@@ -24,12 +27,17 @@ export function useAdminAnimals() {
 function useRefreshAnimals() {
     const queryClient = useQueryClient();
 
-    // The key of the admin list starts with the key of the public lists, so one call refreshes both.
+    // Ключ адмінського списку починається з ключа публічних списків,
+    // тому один виклик оновлює обидва.
     return () => {
         void queryClient.invalidateQueries({ queryKey: animalsKeys.all });
     };
 }
 
+/**
+ * Створює або оновлює тварину. Нове фото спочатку завантажується в сховище, потім його адреса
+ * записується в рядок.
+ */
 export function useSaveAnimal() {
     return useMutation<Animal, AppError, SaveAnimalRequest>({
         mutationFn: async ({ id, input, photo }) => {
@@ -42,6 +50,7 @@ export function useSaveAnimal() {
     });
 }
 
+/** Видаляє тварину разом із заявками й спонсорствами (каскадом у базі). */
 export function useDeleteAnimal() {
     return useMutation<void, AppError, number>({
         mutationFn: deleteAnimal,

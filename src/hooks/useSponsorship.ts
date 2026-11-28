@@ -8,11 +8,13 @@ import { useAuth } from '../features/auth/useAuth';
 import type { AppError } from '../lib/errors';
 import type { CreateSponsorshipInput, Sponsorship } from '../types/sponsorship';
 
+/** Ключі кешу спонсорств. */
 export const sponsorshipKeys = {
     all: ['sponsorships'] as const,
     mine: (userId: string | undefined) => ['sponsorships', userId] as const,
 };
 
+/** Спонсорства поточного користувача. */
 export function useMySponsorships() {
     const { user } = useAuth();
 
@@ -23,6 +25,7 @@ export function useMySponsorships() {
     });
 }
 
+/** Оформлює щомісячне спонсорство тварини. */
 export function useCreateSponsorship() {
     const queryClient = useQueryClient();
 
@@ -34,6 +37,7 @@ export function useCreateSponsorship() {
     });
 }
 
+/** Скасовує спонсорство (ставить `active = false`, історія зберігається). */
 export function useCancelSponsorship() {
     const queryClient = useQueryClient();
 

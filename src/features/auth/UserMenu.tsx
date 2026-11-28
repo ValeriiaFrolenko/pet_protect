@@ -5,6 +5,10 @@ import { signOut } from './authRepository';
 import { SignInButton } from './SignInButton';
 import { useAuth } from './useAuth';
 
+/**
+ * Блок користувача в шапці: дзвіночок сповіщень, аватар, ім'я, «My requests» і «Sign out». Для
+ * гостя — кнопка входу.
+ */
 export function UserMenu() {
     const { user, isLoading } = useAuth();
     const signOutMutation = useMutation({ mutationFn: signOut });

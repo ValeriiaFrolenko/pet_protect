@@ -3,6 +3,10 @@ import type { GalleryItem } from './galleryItems';
 import { GalleryLightbox } from './GalleryLightbox';
 import { GalleryTile } from './GalleryTile';
 
+/**
+ * Сітка плиток 300×300 з лайтбоксом. Фото різних розмірів обрізаються через `object-fit:
+ * cover`, тож сітка завжди рівна.
+ */
 export function GalleryGrid({ items }: { items: readonly GalleryItem[] }) {
     const [activeIndex, setActiveIndex] = useState<number | null>(null);
 

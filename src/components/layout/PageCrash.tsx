@@ -1,3 +1,7 @@
+/**
+ * Запасний екран, якщо сторінка впала з помилкою або не вдалося завантажити її чанк
+ * (наприклад, після нового релізу).
+ */
 export function PageCrash() {
     return (
         <div className="state state--error" role="alert">

@@ -19,6 +19,10 @@ interface EventFormProps {
     onDone: () => void;
 }
 
+/**
+ * Форма створення / редагування події. Валідація — у `validateEventForm`, збереження — у
+ * `useSaveEvent`.
+ */
 export function EventForm({ event, onDone }: EventFormProps) {
     const save = useSaveEvent();
     const currentCoverUrl = event?.cover_url ?? null;

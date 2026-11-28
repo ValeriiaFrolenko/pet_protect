@@ -1,8 +1,9 @@
-import { useId, useLayoutEffect, useRef } from 'react';
+import { Suspense, useId, useLayoutEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { useStoredFlag } from '../../hooks/useStoredFlag';
 import { UserMenu } from '../../features/auth/UserMenu';
 import { ErrorBoundary } from '../ErrorBoundary';
+import { LoadingState } from '../LoadingState';
 import { BannerToggle } from './BannerToggle';
 import { Breadcrumbs } from './Breadcrumbs';
 import { HeroSlider } from './HeroSlider';
@@ -11,13 +12,18 @@ import { PageCrash } from './PageCrash';
 import { SideNav } from './SideNav';
 import { SiteFooter } from './SiteFooter';
 
+/**
+ * Каркас сторінки: нерухома шапка (банер + меню), ліве меню, хлібні крихти і блок контенту, що
+ * прокручується окремо. Висота — `100dvh`, тому прокручується лише `<main>`, а не вікно.
+ */
 export function Layout() {
     const { pathname } = useLocation();
     const bannerId = useId();
     const contentRef = useRef<HTMLElement>(null);
     const [isBannerHidden, toggleBanner] = useStoredFlag('pet-protect.banner-hidden');
 
-    // The content block scrolls instead of the window, so the browser does not reset it.
+    // Прокручується блок контенту, а не вікно, тому браузер сам не скидає прокрутку
+    // при переході на іншу сторінку. Робимо це вручну.
     useLayoutEffect(() => {
         contentRef.current?.scrollTo({ top: 0 });
     }, [pathname]);
@@ -42,8 +48,12 @@ export function Layout() {
                     <Breadcrumbs />
                     <main ref={contentRef} className="layout__content">
                         <div className="page layout__page">
+                            {/* key={pathname}: після помилки перехід на іншу сторінку скидає boundary. */}
                             <ErrorBoundary key={pathname} fallback={<PageCrash />}>
-                                <Outlet />
+                                {/* Шапка і меню лишаються на місці, поки вантажиться чанк сторінки. */}
+                                <Suspense fallback={<LoadingState />}>
+                                    <Outlet />
+                                </Suspense>
                             </ErrorBoundary>
                         </div>
                         <SiteFooter />

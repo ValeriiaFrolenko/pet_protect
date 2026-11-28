@@ -1,9 +1,12 @@
+import { PAGE_SIZE, paginate, type Paged } from '../../lib/paginate';
 import type { AnimalListItem, AnimalStatus, Species } from '../../types/animal';
 
-export const PAGE_SIZE = 10;
+export { PAGE_SIZE };
 
+/** Спосіб сортування каталогу. */
 export type SortKey = 'newest' | 'name' | 'age_asc' | 'age_desc';
 
+/** Усі параметри каталогу. Вони зберігаються в URL, тому каталог можна відкрити за посиланням. */
 export interface CatalogParams {
     search: string;
     species: Species | 'all';
@@ -12,17 +15,24 @@ export interface CatalogParams {
     page: number;
 }
 
+/** Параметри, від яких залежить склад і порядок списку (без номера сторінки). */
+export type CatalogFilters = Omit<CatalogParams, 'page'>;
+
+/** Одна сторінка каталогу: тварини сторінки, загальна кількість, число сторінок. */
+export type CatalogPage = Paged<AnimalListItem>;
+
+/** Чи застосовано хоч один фільтр. Сортування і пагінація фільтрами не вважаються. */
 export function hasActiveFilters(params: CatalogParams): boolean {
     return params.search.trim() !== '' || params.species !== 'all' || params.status !== 'all';
 }
 
-export interface CatalogPage {
-    items: AnimalListItem[];
-    total: number;
-    totalPages: number;
-    page: number;
-}
+/**
+ * Один екземпляр колатора на весь модуль: `localeCompare` щоразу створює новий,
+ * а при сортуванні це тисячі викликів.
+ */
+const nameCollator = new Intl.Collator('uk');
 
+/** Порівняння за віком. Тварини з невідомим віком завжди в кінці, в обох напрямках. */
 function compareAge(a: AnimalListItem, b: AnimalListItem, direction: 1 | -1): number {
     if (a.age_months === null && b.age_months === null) return 0;
     if (a.age_months === null) return 1;
@@ -32,37 +42,41 @@ function compareAge(a: AnimalListItem, b: AnimalListItem, direction: 1 | -1): nu
 
 const comparators: Record<SortKey, (a: AnimalListItem, b: AnimalListItem) => number> = {
     newest: (a, b) => b.id - a.id,
-    name: (a, b) => a.name.localeCompare(b.name, 'uk'),
+    name: (a, b) => nameCollator.compare(a.name, b.name),
     age_asc: (a, b) => compareAge(a, b, 1),
     age_desc: (a, b) => compareAge(a, b, -1),
 };
 
+/**
+ * Фільтрує і сортує тварин. Це «дорога» частина запиту: вона не залежить від номера
+ * сторінки, тому викликайте її окремо (через `useMemo`), щоб перехід між сторінками
+ * не перераховував увесь список.
+ *
+ * Вхідний масив не змінюється.
+ */
+export function filterAndSortAnimals(
+    animals: readonly AnimalListItem[],
+    { search, species, status, sort }: CatalogFilters,
+): AnimalListItem[] {
+    const query = search.trim().toLowerCase();
+
+    // Один прохід замість трьох ланцюжкових filter: менше проміжних масивів.
+    return animals
+        .filter(
+            (animal) =>
+                (species === 'all' || animal.species === species) &&
+                (status === 'all' || animal.status === status) &&
+                (!query ||
+                    animal.name.toLowerCase().includes(query) ||
+                    (animal.breed ?? '').toLowerCase().includes(query)),
+        )
+        .sort(comparators[sort]);
+}
+
+/** Зручна обгортка: фільтрація, сортування і вибір сторінки за один виклик. */
 export function buildCatalogPage(
-    animals: AnimalListItem[],
+    animals: readonly AnimalListItem[],
     params: CatalogParams,
 ): CatalogPage {
-    const query = params.search.trim().toLowerCase();
-
-    const filtered = animals
-        .filter((a) => params.species === 'all' || a.species === params.species)
-        .filter((a) => params.status === 'all' || a.status === params.status)
-        .filter(
-            (a) =>
-                !query ||
-                a.name.toLowerCase().includes(query) ||
-                (a.breed ?? '').toLowerCase().includes(query),
-        )
-        .sort(comparators[params.sort]);
-
-    const total = filtered.length;
-    const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-    const page = Math.min(Math.max(1, params.page), totalPages);
-    const start = (page - 1) * PAGE_SIZE;
-
-    return {
-        items: filtered.slice(start, start + PAGE_SIZE),
-        total,
-        totalPages,
-        page,
-    };
+    return paginate(filterAndSortAnimals(animals, params), params.page);
 }

@@ -3,6 +3,10 @@ import type { Session } from '@supabase/supabase-js';
 import { supabase } from '../../lib/supabase';
 import { AuthContext } from './AuthContext';
 
+/**
+ * Підписується на зміни сесії Supabase і віддає користувача через контекст. Підписка
+ * прибирається у cleanup.
+ */
 export function AuthProvider({ children }: { children: ReactNode }) {
     const [session, setSession] = useState<Session | null>(null);
     const [isLoading, setIsLoading] = useState(true);

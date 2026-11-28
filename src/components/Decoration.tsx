@@ -1,3 +1,4 @@
+/** Доступні декоративні фігури. */
 export type DecorationShape = 'flower' | 'spark' | 'heart';
 
 const PATHS: Readonly<Record<DecorationShape, string>> = {
@@ -11,6 +12,7 @@ interface DecorationProps {
     className?: string;
 }
 
+/** Декоративна SVG-фігура. Приховується від скрінрідерів (`aria-hidden`). */
 export function Decoration({ shape, className = '' }: DecorationProps) {
     return (
         <svg

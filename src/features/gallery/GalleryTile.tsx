@@ -5,6 +5,7 @@ interface GalleryTileProps {
     onOpen: () => void;
 }
 
+/** Квадратна плитка галереї. Це кнопка, тому доступна з клавіатури. */
 export function GalleryTile({ item, onOpen }: GalleryTileProps) {
     return (
         <button

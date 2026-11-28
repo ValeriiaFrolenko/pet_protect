@@ -8,6 +8,10 @@ interface PhotoFieldProps {
     onChange: (file: File | null) => void;
 }
 
+/**
+ * Поле вибору фото з попереднім переглядом поточного. Файл перевіряється за типом і розміром у
+ * `validatePhoto`.
+ */
 export function PhotoField({ label, currentUrl, error, onChange }: PhotoFieldProps) {
     const errorId = useId();
 

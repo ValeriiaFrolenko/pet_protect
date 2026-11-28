@@ -6,6 +6,7 @@ import type { AppError } from '../lib/errors';
 import type { EventInput } from '../types/admin';
 import type { ShelterEvent } from '../types/event';
 
+/** Дані для збереження події: `id` (або `null` для нової), поля і необов'язкове нове фото. */
 export interface SaveEventRequest {
     id: number | null;
     input: EventInput;
@@ -20,6 +21,7 @@ function useRefreshEvents() {
     };
 }
 
+/** Створює або оновлює подію. Нове фото спочатку завантажується в сховище. */
 export function useSaveEvent() {
     return useMutation<ShelterEvent, AppError, SaveEventRequest>({
         mutationFn: async ({ id, input, photo }) => {
@@ -32,6 +34,7 @@ export function useSaveEvent() {
     });
 }
 
+/** Видаляє подію. */
 export function useDeleteEvent() {
     return useMutation<void, AppError, number>({
         mutationFn: deleteEvent,

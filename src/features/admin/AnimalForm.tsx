@@ -25,6 +25,10 @@ interface AnimalFormProps {
     onDone: () => void;
 }
 
+/**
+ * Форма створення / редагування тварини. Приймає `null` для нової тварини. Валідація — у
+ * `validateAnimalForm`, збереження — у `useSaveAnimal`.
+ */
 export function AnimalForm({ animal, onDone }: AnimalFormProps) {
     const save = useSaveAnimal();
     const currentPhotoUrl = animal?.photo_url ?? '';

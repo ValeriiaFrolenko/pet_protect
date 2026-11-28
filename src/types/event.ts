@@ -1,3 +1,4 @@
+/** Подія притулку. `lat` і `lng` необов'язкові (для посилання на карту). */
 export interface ShelterEvent {
     id: number;
     title: string;

@@ -2,6 +2,10 @@ import { Link } from 'react-router-dom';
 import { formatAge, formatStatus } from '../../lib/format';
 import type { AnimalListItem } from '../../types/animal';
 
+/**
+ * Картка тварини в каталозі й на головній: фото 300×300, ім'я, вік, порода, статус. Уся картка
+ * — посилання на сторінку тварини.
+ */
 export function AnimalCard({ animal }: { animal: AnimalListItem }) {
     return (
         <Link className="animal-card__link" to={`/animals/${animal.id}`}>

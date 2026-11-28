@@ -6,6 +6,7 @@ import { toGalleryItems } from '../features/gallery/galleryItems';
 import { useAnimals } from '../hooks/useAnimals';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
+/** Галерея фото тварин. */
 export function GalleryPage() {
     useDocumentTitle('Gallery');
 

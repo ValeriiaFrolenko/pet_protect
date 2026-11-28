@@ -1,3 +1,7 @@
+/**
+ * Сітка «скелетонів» карток на час завантаження. Зберігає розміри сітки, тому сторінка не
+ * «стрибає», коли приходять дані.
+ */
 export function CardSkeletonGrid({ count = 8 }: { count?: number }) {
     return (
         <div role="status">

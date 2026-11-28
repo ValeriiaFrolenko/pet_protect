@@ -1,7 +1,11 @@
 import { supabase } from '../lib/supabase';
 import { toAppError } from '../lib/errors';
 
-// Row Level Security lets a user read only their own row, so no row means "not an admin".
+/**
+ * Перевіряє, чи є користувач адміністратором. Політика RLS дозволяє читати лише власний
+ * рядок таблиці `admins`, тому відсутність рядка означає «не адмін».
+ * Це лише підказка для інтерфейсу: реальний доступ до даних захищає база даних.
+ */
 export async function fetchIsAdmin(userId: string): Promise<boolean> {
     const { data, error } = await supabase
         .from('admins')

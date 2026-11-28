@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Decoration } from '../../components/Decoration';
 
+/** Заклик стати спонсором для тих, хто не може взяти тварину. */
 export function SponsorBanner() {
     return (
         <section className="sponsor-banner">

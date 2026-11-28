@@ -3,6 +3,10 @@ interface ErrorStateProps {
     onRetry: () => void;
 }
 
+/**
+ * Повідомлення про помилку завантаження з кнопкою «Retry». `role="alert"` змушує скрінрідер
+ * озвучити його одразу.
+ */
 export function ErrorState({ message, onRetry }: ErrorStateProps) {
     return (
         <div className="state state--error" role="alert">

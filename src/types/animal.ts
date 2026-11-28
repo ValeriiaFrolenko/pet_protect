@@ -1,7 +1,11 @@
+/** Вид тварини. */
 export type Species = 'dog' | 'cat' | 'other';
+/** Статус тварини: доступна, зарезервована (є активна заявка), прилаштована. */
 export type AnimalStatus = 'available' | 'reserved' | 'adopted';
+/** Стать тварини. */
 export type Sex = 'male' | 'female';
 
+/** Тварина з повними даними. */
 export interface Animal {
     id: number;
     name: string;
@@ -15,4 +19,5 @@ export interface Animal {
     created_at: string;
 }
 
+/** Тварина для списків: без довгого опису. */
 export type AnimalListItem = Omit<Animal, 'description'>;

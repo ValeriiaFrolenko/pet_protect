@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
+/** Сторінка 404. */
 export function NotFoundPage() {
     useDocumentTitle('Page not found');
 

@@ -1,3 +1,4 @@
+/** Один слайд банера: заголовок, кнопка дії, колір фону і фото тварин. */
 export interface HeroSlide {
     id: string;
     title: string;
@@ -6,6 +7,7 @@ export interface HeroSlide {
     photos: readonly string[];
 }
 
+/** Слайди банера в шапці. Додати слайд = додати об'єкт у цей масив. */
 export const HERO_SLIDES: readonly HeroSlide[] = [
     {
         id: 'adopt',

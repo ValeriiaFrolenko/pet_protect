@@ -2,6 +2,7 @@ import { toOpenStreetMapHref } from '../../lib/contacts';
 import { formatDateParts, formatDateTime } from '../../lib/format';
 import type { ShelterEvent } from '../../types/event';
 
+/** Картка події: обкладинка (або дата-«афіша»), дата, опис, місце і посилання на карту. */
 export function EventCard({ event }: { event: ShelterEvent }) {
     const date = formatDateParts(event.starts_at);
 
@@ -19,7 +20,7 @@ export function EventCard({ event }: { event: ShelterEvent }) {
                 />
             ) : (
                 date && (
-                    // The full date is repeated as text below, so the poster is decorative.
+                    // Повна дата повторюється текстом нижче, тому «афіша» суто декоративна.
                     <div className="event-card__poster" aria-hidden="true">
                         <span className="event-card__day">{date.day}</span>
                         <span className="event-card__month">{date.month}</span>
