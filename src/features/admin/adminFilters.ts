@@ -8,7 +8,7 @@ function includesQuery(query: string, ...fields: (string | null)[]): boolean {
 }
 
 /** Шукає тварин за іменем і породою без урахування регістру. */
-export function filterAnimals(animals: readonly Animal[], search: string): Animal[] {
+export function filterAnimals<T extends Animal>(animals: readonly T[], search: string): T[] {
     const query = search.trim().toLowerCase();
 
     return animals.filter((animal) => query === '' || includesQuery(query, animal.name, animal.breed));

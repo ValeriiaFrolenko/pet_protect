@@ -11,6 +11,7 @@ export async function fetchAnimals(): Promise<AnimalListItem[]> {
     const { data, error } = await supabase
         .from('animals')
         .select(LIST_COLUMNS)
+        .is('archived_at', null)
         .order('id');
 
     if (error) {
@@ -26,6 +27,7 @@ export async function fetchAnimalById(id: number): Promise<Animal> {
         .from('animals')
         .select(DETAIL_COLUMNS)
         .eq('id', id)
+        .is('archived_at', null)
         .single();
 
     if (error) {

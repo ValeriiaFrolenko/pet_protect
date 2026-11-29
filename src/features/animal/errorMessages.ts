@@ -19,7 +19,7 @@ const ADOPTION_CANCEL_MESSAGES: Messages = {
 };
 
 const SPONSORSHIP_MESSAGES: Messages = {
-    conflict: 'You already sponsor this animal.',
+    conflict: 'You already sponsor this animal, or it can no longer be sponsored.',
     unauthorized: 'Please sign in to become a sponsor.',
     network: 'Network error. Check your connection and try again.',
     not_found: 'This sponsorship no longer exists.',

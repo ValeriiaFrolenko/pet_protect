@@ -1,23 +1,23 @@
 import { Link } from 'react-router-dom';
 import { ConfirmButton } from '../../components/ConfirmButton';
 import { formatAge, formatStatus } from '../../lib/format';
-import type { Animal } from '../../types/animal';
+import type { AdminAnimal } from '../../types/animal';
 
 interface AnimalsTableProps {
-    animals: readonly Animal[];
-    /** `id` тварини, яку видаляють просто зараз, щоб заблокувати лише її кнопку. */
-    deletingId: number | null;
-    onEdit: (animal: Animal) => void;
-    onDelete: (animal: Animal) => void;
+    animals: readonly AdminAnimal[];
+    /** Disables only the button of the animal that is being archived or restored. */
+    pendingId: number | null;
+    onEdit: (animal: AdminAnimal) => void;
+    onSetArchived: (animal: AdminAnimal, isArchived: boolean) => void;
 }
 
 /**
- * Таблиця тварин в адмінці: фото, основні поля та дії «Редагувати» / «Видалити».
+ * Таблиця тварин в адмінці: фото, основні поля та дії «Редагувати», «Архівувати» / «Відновити».
  * Таблиця тільки відображає дані; стан сторінки і запити лишаються у батьківського компонента.
  * Обгортка `admin__table-wrap` дає горизонтальну прокрутку лише всередині таблиці,
  * тож на вузьких екранах не з'являється горизонтального скролу всієї сторінки.
  */
-export function AnimalsTable({ animals, deletingId, onEdit, onDelete }: AnimalsTableProps) {
+export function AnimalsTable({ animals, pendingId, onEdit, onSetArchived }: AnimalsTableProps) {
     return (
         <div className="admin__table-wrap">
             <table className="admin-table">
@@ -46,30 +46,49 @@ export function AnimalsTable({ animals, deletingId, onEdit, onDelete }: AnimalsT
                                 />
                             </td>
                             <td>
-                                <Link to={`/animals/${animal.id}`}>{animal.name}</Link>
+                                {animal.archived_at === null ? (
+                                    <Link to={`/animals/${animal.id}`}>{animal.name}</Link>
+                                ) : (
+                                    animal.name
+                                )}
                             </td>
                             <td>{animal.species}</td>
                             <td>{formatAge(animal.age_months)}</td>
-                            <td>{formatStatus(animal.status)}</td>
+                            <td>
+                                {animal.archived_at === null ? formatStatus(animal.status) : 'Archived'}
+                            </td>
                             <td>
                                 <div className="admin-table__actions">
-                                    <button
-                                        type="button"
-                                        className="button"
-                                        onClick={() => onEdit(animal)}
-                                    >
-                                        Edit
-                                    </button>
-                                    <ConfirmButton
-                                        label="Delete"
-                                        pendingLabel="Deleting..."
-                                        isPending={deletingId === animal.id}
-                                        title={`Delete ${animal.name}?`}
-                                        description="The animal, its adoption requests and its sponsorships will be deleted. This cannot be undone."
-                                        confirmLabel="Delete"
-                                        dismissLabel="Keep"
-                                        onConfirm={() => onDelete(animal)}
-                                    />
+                                    {animal.archived_at === null ? (
+                                        <>
+                                            <button
+                                                type="button"
+                                                className="button"
+                                                onClick={() => onEdit(animal)}
+                                            >
+                                                Edit
+                                            </button>
+                                            <ConfirmButton
+                                                label="Archive"
+                                                pendingLabel="Archiving..."
+                                                isPending={pendingId === animal.id}
+                                                title={`Archive ${animal.name}?`}
+                                                description="The animal will be hidden from the site and its active sponsorships will be cancelled. The history is kept."
+                                                confirmLabel="Archive"
+                                                dismissLabel="Keep"
+                                                onConfirm={() => onSetArchived(animal, true)}
+                                            />
+                                        </>
+                                    ) : (
+                                        <button
+                                            type="button"
+                                            className="button"
+                                            disabled={pendingId === animal.id}
+                                            onClick={() => onSetArchived(animal, false)}
+                                        >
+                                            Restore
+                                        </button>
+                                    )}
                                 </div>
                             </td>
                         </tr>

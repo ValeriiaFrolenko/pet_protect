@@ -1,13 +1,13 @@
 import { supabase } from '../lib/supabase';
-import { AppError, toAppError } from '../lib/errors';
+import { toAppError } from '../lib/errors';
 import type { AnimalInput } from '../types/admin';
-import type { Animal } from '../types/animal';
+import type { AdminAnimal } from '../types/animal';
 
 const COLUMNS =
-    'id, name, species, breed, age_months, sex, description, photo_url, status, created_at';
+    'id, name, species, breed, age_months, sex, description, photo_url, status, created_at, archived_at';
 
 /** Усі тварини з описом, найновіші першими. */
-export async function fetchAdminAnimals(): Promise<Animal[]> {
+export async function fetchAdminAnimals(): Promise<AdminAnimal[]> {
     const { data, error } = await supabase
         .from('animals')
         .select(COLUMNS)
@@ -17,22 +17,22 @@ export async function fetchAdminAnimals(): Promise<Animal[]> {
         throw toAppError(error);
     }
 
-    return data as Animal[];
+    return data as AdminAnimal[];
 }
 
 /** Додає тварину. */
-export async function createAnimal(input: AnimalInput): Promise<Animal> {
+export async function createAnimal(input: AnimalInput): Promise<AdminAnimal> {
     const { data, error } = await supabase.from('animals').insert(input).select(COLUMNS).single();
 
     if (error) {
         throw toAppError(error);
     }
 
-    return data as Animal;
+    return data as AdminAnimal;
 }
 
 /** Оновлює тварину за `id`. */
-export async function updateAnimal(id: number, input: AnimalInput): Promise<Animal> {
+export async function updateAnimal(id: number, input: AnimalInput): Promise<AdminAnimal> {
     const { data, error } = await supabase
         .from('animals')
         .update(input)
@@ -44,23 +44,21 @@ export async function updateAnimal(id: number, input: AnimalInput): Promise<Anim
         throw toAppError(error);
     }
 
-    return data as Animal;
+    return data as AdminAnimal;
 }
 
-/**
- * Видаляє тварину. Якщо жодного рядка не видалено (RLS або запису вже немає) — кидає
- * `not_found`.
- */
-export async function deleteAnimal(id: number): Promise<void> {
-    const { data, error } = await supabase.from('animals').delete().eq('id', id).select('id');
+/** The database replaces the timestamp with its own time and cancels active sponsorships. */
+export async function setAnimalArchived(id: number, isArchived: boolean): Promise<AdminAnimal> {
+    const { data, error } = await supabase
+        .from('animals')
+        .update({ archived_at: isArchived ? new Date().toISOString() : null })
+        .eq('id', id)
+        .select(COLUMNS)
+        .single();
 
     if (error) {
         throw toAppError(error);
     }
 
-    // Row Level Security ховає рядки без помилки, тож порожній результат означає,
-    // що нічого не видалено (немає прав або запису вже немає).
-    if (data.length === 0) {
-        throw new AppError('not_found');
-    }
+    return data as AdminAnimal;
 }

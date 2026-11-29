@@ -19,5 +19,9 @@ export interface Animal {
     created_at: string;
 }
 
+export interface AdminAnimal extends Animal {
+    archived_at: string | null;
+}
+
 /** Тварина для списків: без довгого опису. */
 export type AnimalListItem = Omit<Animal, 'description'>;

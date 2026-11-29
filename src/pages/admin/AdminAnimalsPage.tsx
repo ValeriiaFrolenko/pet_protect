@@ -7,16 +7,16 @@ import { filterAnimals } from '../../features/admin/adminFilters';
 import { AnimalForm } from '../../features/admin/AnimalForm';
 import { AnimalsTable } from '../../features/admin/AnimalsTable';
 import { describeAdminError } from '../../features/admin/errorMessages';
-import { useAdminAnimals, useDeleteAnimal } from '../../hooks/useAdminAnimals';
+import { useAdminAnimals, useSetAnimalArchived } from '../../hooks/useAdminAnimals';
 import { paginate } from '../../lib/paginate';
 import type { Animal } from '../../types/animal';
 
 type Editing = Animal | 'new' | null;
 
-/** Адмінка: таблиця тварин із пошуком, пагінацією, створенням, редагуванням і видаленням. */
+/** Адмінка: таблиця тварин із пошуком, пагінацією, створенням, редагуванням і архівуванням. */
 export function AdminAnimalsPage() {
     const { data, isPending, isError, error, refetch } = useAdminAnimals();
-    const deleteAnimal = useDeleteAnimal();
+    const setArchived = useSetAnimalArchived();
     const [editing, setEditing] = useState<Editing>(null);
     const [search, setSearch] = useState('');
     const [page, setPage] = useState(1);
@@ -55,9 +55,9 @@ export function AdminAnimalsPage() {
                 </button>
             </div>
 
-            {deleteAnimal.isError && (
+            {setArchived.isError && (
                 <p className="field__error" role="alert">
-                    {describeAdminError(deleteAnimal.error)}
+                    {describeAdminError(setArchived.error)}
                 </p>
             )}
 
@@ -66,9 +66,11 @@ export function AdminAnimalsPage() {
             ) : (
                 <AnimalsTable
                     animals={paged.items}
-                    deletingId={deleteAnimal.isPending ? deleteAnimal.variables : null}
+                    pendingId={setArchived.isPending ? setArchived.variables.id : null}
                     onEdit={setEditing}
-                    onDelete={(animal) => deleteAnimal.mutate(animal.id)}
+                    onSetArchived={(animal, isArchived) =>
+                        setArchived.mutate({ id: animal.id, isArchived })
+                    }
                 />
             )}
 
