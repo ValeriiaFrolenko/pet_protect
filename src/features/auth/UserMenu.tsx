@@ -10,8 +10,9 @@ import { useAuth } from './useAuth';
 export function UserMenu() {
     const { user, isLoading } = useAuth();
 
+    // Порожній блок резервує висоту, щоб панель не зміщувала вміст після визначення сесії.
     if (isLoading) {
-        return null;
+        return <div className="user-menu" />;
     }
 
     if (!user) {

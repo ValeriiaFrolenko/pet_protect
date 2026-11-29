@@ -22,8 +22,8 @@ export function SideNav() {
                 className="side-nav__collapse"
                 aria-expanded={!isCollapsed}
                 aria-controls={panelId}
-                aria-label={isCollapsed ? 'Show animal menu' : 'Hide animal menu'}
-                title={isCollapsed ? 'Show animal menu' : 'Hide animal menu'}
+                aria-label={isCollapsed ? 'Show animal menu' : 'Hide menu for animals'}
+                title={isCollapsed ? 'Show animal menu' : 'Hide menu for animals'}
                 onClick={toggleCollapsed}
             >
                 {isCollapsed ? '»' : '« Hide menu'}

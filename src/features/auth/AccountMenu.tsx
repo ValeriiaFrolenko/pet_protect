@@ -3,10 +3,11 @@ import { useMutation } from '@tanstack/react-query';
 import { useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDismiss } from '../../hooks/useDismiss';
+import { toShortName } from '../../lib/userName';
 import { signOut } from './authRepository';
 
 /**
- * Меню акаунта: аватар (на широких екранах також ім'я) відкриває панель із даними користувача,
+ * Меню акаунта: аватар і коротке ім'я (на телефонах лише аватар) відкриває панель із даними користувача,
  * посиланням «My requests» і кнопкою «Sign out».
  *
  * Реалізоване за шаблоном disclosure (кнопка з `aria-expanded`), а не `role="menu"`: окрема
@@ -57,7 +58,7 @@ export function AccountMenu({ user }: { user: User }) {
                 )}
                 {/* На вузьких екранах ім'я приховане візуально, але залишається доступною назвою
                    кнопки. */}
-                <span className="account-menu__name">{name}</span>
+                <span className="account-menu__name">{toShortName(name)}</span>
                 <span className="account-menu__caret" aria-hidden="true">
                     ▾
                 </span>

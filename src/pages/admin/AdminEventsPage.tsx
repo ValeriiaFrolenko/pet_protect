@@ -67,24 +67,24 @@ export function AdminEventsPage() {
                 <p className="state state--empty">No events found.</p>
             ) : (
                 <div className="admin__table-wrap">
-                    <table className="admin-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">Date</th>
-                                <th scope="col">Title</th>
-                                <th scope="col">Location</th>
-                                <th scope="col">Actions</th>
+                    <table className="admin-table" role="table">
+                        <thead role="rowgroup">
+                            <tr role="row">
+                                <th scope="col" role="columnheader">Date</th>
+                                <th scope="col" role="columnheader">Title</th>
+                                <th scope="col" role="columnheader">Location</th>
+                                <th scope="col" role="columnheader">Actions</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody role="rowgroup">
                             {paged.items.map((event) => (
-                                <tr key={event.id}>
-                                    <td>
+                                <tr role="row" key={event.id}>
+                                    <td role="cell" data-label="Date">
                                         <time dateTime={event.starts_at}>{formatDateTime(event.starts_at)}</time>
                                     </td>
-                                    <td>{event.title}</td>
-                                    <td>{event.location}</td>
-                                    <td>
+                                    <td role="cell" data-label="Title">{event.title}</td>
+                                    <td role="cell" data-label="Location">{event.location}</td>
+                                    <td role="cell" data-label="Actions">
                                         <div className="admin-table__actions">
                                             <button
                                                 type="button"

@@ -6,6 +6,7 @@
   align-items: center;
   gap: 0.25rem;
   min-width: 0;
+  min-height: calc(#{v.$tap-size} + 0.5rem);
   padding-block: 0.25rem;
 }
 
@@ -56,14 +57,13 @@
 }
 
 .account-menu__name {
-  max-width: 12rem;
+  max-width: 8rem;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 
-  // На вузьких екранах і невеликих ноутбуках ім'я приховується візуально (залишається доступним
-  // скрінрідеру), щоб блок користувача вміщувався в один рядок із меню.
-  @media (max-width: 75rem) {
+  // На телефонах ім'я приховується візуально, але залишається доступним скрінрідеру.
+  @media (max-width: 40rem) {
     position: absolute;
     width: 1px;
     height: 1px;

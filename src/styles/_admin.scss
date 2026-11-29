@@ -16,9 +16,10 @@
   margin-block: v.$space-md;
 }
 
-// Таблиця прокручується у власному блоці, тому сторінка не отримує горизонтального прокручування.
+// Контейнер запитів: вигляд таблиці залежить від доступної їй ширини, яка з урахуванням бічного
+// меню не дорівнює ширині вікна.
 .admin__table-wrap {
-  overflow-x: auto;
+  container-type: inline-size;
   background: v.$color-surface;
   border: 1px solid v.$color-border;
   border-radius: v.$radius-sm;
@@ -60,11 +61,67 @@
   gap: v.$space-sm;
 }
 
+// Довгі адреси без пробілів не повинні розширювати таблицю.
+.admin-table__email {
+  min-width: 10rem;
+  overflow-wrap: anywhere;
+}
+
 .admin-table__message {
   min-width: 12rem;
   max-width: 24rem;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
+}
+
+// Вузький контейнер: кожен рядок стає карткою, а назва колонки підписує значення. Атрибути role
+// у розмітці зберігають семантику таблиці після зміни display.
+@container (max-width: 56rem) {
+  .admin-table,
+  .admin-table tbody,
+  .admin-table tr {
+    display: block;
+  }
+
+  .admin-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .admin-table tr {
+    padding-block: v.$space-sm;
+    border-bottom: 1px solid v.$color-border;
+  }
+
+  .admin-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .admin-table td {
+    display: grid;
+    grid-template-columns: minmax(5rem, 30%) minmax(0, 1fr);
+    gap: v.$space-sm;
+    align-items: center;
+    min-width: 0;
+    max-width: none;
+    padding: 0.25rem 0.875rem;
+    overflow-wrap: anywhere;
+    border-bottom: 0;
+
+    &::before {
+      content: attr(data-label);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: v.$color-muted;
+    }
+
+    &:empty {
+      display: none;
+    }
+  }
 }
 
 .admin-form {

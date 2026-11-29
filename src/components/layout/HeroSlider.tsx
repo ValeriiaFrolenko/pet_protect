@@ -26,7 +26,7 @@ export function HeroSlider({ id }: { id: string }) {
             {...slider.containerProps}
         >
             <div className="slider__viewport">
-                <ul
+                <div
                     className="slider__track"
                     style={{ transform: `translateX(-${slider.index * 100}%)` }}
                     // Під час автопрокручування скрінрідер не озвучує зміну слайдів.
@@ -42,7 +42,7 @@ export function HeroSlider({ id }: { id: string }) {
                             isFirst={slideIndex === 0}
                         />
                     ))}
-                </ul>
+                </div>
             </div>
 
             {count > 1 && (

@@ -30,9 +30,9 @@
   font-size: 0.85rem;
 }
 
-// На телефонах видно лише стрілку, щоб панель уміщувалася в один рядок.
+// До 80rem видно лише стрілку, щоб меню та ім'я користувача вміщувалися в один рядок.
 .banner-toggle__text {
-  @media (max-width: 40rem) {
+  @media (max-width: 80rem) {
     position: absolute;
     width: 1px;
     height: 1px;

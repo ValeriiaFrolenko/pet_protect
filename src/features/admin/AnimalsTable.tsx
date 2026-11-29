@@ -13,27 +13,27 @@ interface AnimalsTableProps {
 
 /**
  * Таблиця тварин в адмін-панелі: фото, основні поля та дії редагування, архівування й відновлення.
- * Компонент лише відображає дані; станом і запитами керує батьківський компонент. Обгортка
- * `admin__table-wrap` обмежує горизонтальне прокручування межами таблиці.
+ * Компонент лише відображає дані; станом і запитами керує батьківський компонент. У вузькому
+ * контейнері рядки перетворюються на картки (див. `_admin.scss`).
  */
 export function AnimalsTable({ animals, pendingId, onEdit, onSetArchived }: AnimalsTableProps) {
     return (
         <div className="admin__table-wrap">
-            <table className="admin-table">
-                <thead>
-                    <tr>
-                        <th scope="col">Photo</th>
-                        <th scope="col">Name</th>
-                        <th scope="col">Species</th>
-                        <th scope="col">Age</th>
-                        <th scope="col">Status</th>
-                        <th scope="col">Actions</th>
+            <table className="admin-table" role="table">
+                <thead role="rowgroup">
+                    <tr role="row">
+                        <th scope="col" role="columnheader">Photo</th>
+                        <th scope="col" role="columnheader">Name</th>
+                        <th scope="col" role="columnheader">Species</th>
+                        <th scope="col" role="columnheader">Age</th>
+                        <th scope="col" role="columnheader">Status</th>
+                        <th scope="col" role="columnheader">Actions</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody role="rowgroup">
                     {animals.map((animal) => (
-                        <tr key={animal.id}>
-                            <td>
+                        <tr role="row" key={animal.id}>
+                            <td role="cell" data-label="Photo">
                                 <img
                                     className="admin-table__thumb"
                                     src={animal.photo_url}
@@ -44,19 +44,19 @@ export function AnimalsTable({ animals, pendingId, onEdit, onSetArchived }: Anim
                                     decoding="async"
                                 />
                             </td>
-                            <td>
+                            <td role="cell" data-label="Name">
                                 {animal.archived_at === null ? (
                                     <Link to={`/animals/${animal.id}`}>{animal.name}</Link>
                                 ) : (
                                     animal.name
                                 )}
                             </td>
-                            <td>{animal.species}</td>
-                            <td>{formatAge(animal.age_months)}</td>
-                            <td>
+                            <td role="cell" data-label="Species">{animal.species}</td>
+                            <td role="cell" data-label="Age">{formatAge(animal.age_months)}</td>
+                            <td role="cell" data-label="Status">
                                 {animal.archived_at === null ? formatStatus(animal.status) : 'Archived'}
                             </td>
-                            <td>
+                            <td role="cell" data-label="Actions">
                                 <div className="admin-table__actions">
                                     {animal.archived_at === null ? (
                                         <>

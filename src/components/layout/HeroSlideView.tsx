@@ -17,7 +17,7 @@ interface HeroSlideViewProps {
 /** Слайд банера: заголовок, кнопка дії та фотографії тварин. */
 export function HeroSlideView({ slide, position, count, isActive, isFirst }: HeroSlideViewProps) {
     return (
-        <li
+        <div
             className={`slider__slide slider__slide--${slide.theme}`}
             role="group"
             aria-roledescription="slide"
@@ -46,6 +46,6 @@ export function HeroSlideView({ slide, position, count, isActive, isFirst }: Her
                     />
                 ))}
             </div>
-        </li>
+        </div>
     );
 }

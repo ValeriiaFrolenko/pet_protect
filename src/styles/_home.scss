@@ -190,6 +190,34 @@
   }
 }
 
+.about {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: v.$space-lg;
+  padding: v.$space-lg;
+  background: v.$color-surface;
+  border-radius: v.$radius-lg;
+  box-shadow: v.$shadow-card;
+
+  p {
+    margin: 0 0 v.$space-sm;
+  }
+}
+
+.about__list {
+  margin: 0;
+  padding-left: 1.25rem;
+
+  li + li {
+    margin-top: v.$space-sm;
+  }
+
+  a {
+    font-weight: 600;
+    color: v.$color-accent;
+  }
+}
+
 .why {
   padding: v.$space-xl v.$space-lg;
   color: v.$color-surface;

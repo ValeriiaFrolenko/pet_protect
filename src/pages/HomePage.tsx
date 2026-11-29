@@ -1,3 +1,4 @@
+import { AboutShelter } from '../features/home/AboutShelter';
 import { FeaturedAnimals } from '../features/home/FeaturedAnimals';
 import { HomeIntro } from '../features/home/HomeIntro';
 import { SponsorBanner } from '../features/home/SponsorBanner';
@@ -12,6 +13,7 @@ export function HomePage() {
     return (
         <div className="home">
             <HomeIntro />
+            <AboutShelter />
             <FeaturedAnimals />
             <WhyItMatters />
             <SponsorBanner />
