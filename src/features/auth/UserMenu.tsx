@@ -4,8 +4,8 @@ import { SignInButton } from './SignInButton';
 import { useAuth } from './useAuth';
 
 /**
- * Блок користувача в шапці. Гість бачить кнопку входу, користувач, що увійшов, — дзвіночок
- * сповіщень і меню акаунта (`AccountMenu`).
+ * Блок користувача в шапці: гість бачить кнопку входу, авторизований користувач бачить сповіщення
+ * та меню акаунта (`AccountMenu`).
  */
 export function UserMenu() {
     const { user, isLoading } = useAuth();

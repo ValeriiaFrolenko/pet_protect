@@ -5,7 +5,7 @@ set local search_path = public, extensions;
 
 select plan(22);
 
--- Fixtures (created as the database owner, so RLS does not apply) --------------
+-- Тестові дані. Створюються від імені власника бази, тому RLS не застосовується.
 
 insert into auth.users (id, email) values
     ('00000000-0000-0000-0000-00000000000a', 'admin@test.local'),
@@ -28,7 +28,7 @@ $$;
 
 set local role authenticated;
 
--- Sponsorships ----------------------------------------------------------------
+-- Спонсорства -----------------------------------------------------------------
 
 select pg_temp.login('00000000-0000-0000-0000-00000000000b', 'alice@test.local');
 
@@ -62,7 +62,7 @@ select lives_ok(
     $$insert into public.sponsorships (animal_id, monthly_amount) values (900002, 100)$$,
     'a sponsorship for the second animal is created');
 
--- Adoption requests and animal status ------------------------------------------
+-- Заявки на усиновлення та статус тварини -------------------------------------
 
 select throws_ok(
     $$insert into public.adoption_requests (animal_id, message) values (900001, repeat('a', 501))$$,
@@ -100,7 +100,7 @@ select is(
     (select status from public.animals where id = 900001),
     'adopted', 'approval marks the animal as adopted');
 
--- Cancelling a request still releases the animal.
+-- Скасування заявки робить тварину доступною.
 select pg_temp.login('00000000-0000-0000-0000-00000000000c', 'bob@test.local');
 insert into public.adoption_requests (animal_id) values (900002);
 update public.adoption_requests set status = 'cancelled' where animal_id = 900002;
@@ -109,7 +109,7 @@ select is(
     (select status from public.animals where id = 900002),
     'available', 'cancellation releases the animal');
 
--- Archiving ---------------------------------------------------------------------
+-- Архівування -----------------------------------------------------------------
 
 select pg_temp.login('00000000-0000-0000-0000-00000000000a', 'admin@test.local');
 

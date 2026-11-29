@@ -4,8 +4,8 @@ import { GalleryLightbox } from './GalleryLightbox';
 import { GalleryTile } from './GalleryTile';
 
 /**
- * Сітка плиток 300×300 з лайтбоксом. Фото різних розмірів обрізаються через `object-fit:
- * cover`, тож сітка завжди рівна.
+ * Сітка плиток 300×300 з переглядом фото в окремому вікні. Зображення різних розмірів кадруються
+ * через `object-fit: cover`.
  */
 export function GalleryGrid({ items }: { items: readonly GalleryItem[] }) {
     const [activeIndex, setActiveIndex] = useState<number | null>(null);

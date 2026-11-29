@@ -26,8 +26,8 @@ interface AnimalFormProps {
 }
 
 /**
- * Форма створення / редагування тварини. Приймає `null` для нової тварини. Валідація — у
- * `validateAnimalForm`, збереження — у `useSaveAnimal`.
+ * Форма створення та редагування тварини. Значення `null` означає нову тварину. Перевірку виконує
+ * `validateAnimalForm`, збереження `useSaveAnimal`.
  */
 export function AnimalForm({ animal, onDone }: AnimalFormProps) {
     const save = useSaveAnimal();

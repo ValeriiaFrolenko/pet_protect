@@ -5,17 +5,16 @@ import type { AdminAnimal } from '../../types/animal';
 
 interface AnimalsTableProps {
     animals: readonly AdminAnimal[];
-    /** Disables only the button of the animal that is being archived or restored. */
+    /** `id` тварини, яку зараз архівують або відновлюють. Блокується лише її кнопка. */
     pendingId: number | null;
     onEdit: (animal: AdminAnimal) => void;
     onSetArchived: (animal: AdminAnimal, isArchived: boolean) => void;
 }
 
 /**
- * Таблиця тварин в адмінці: фото, основні поля та дії «Редагувати», «Архівувати» / «Відновити».
- * Таблиця тільки відображає дані; стан сторінки і запити лишаються у батьківського компонента.
- * Обгортка `admin__table-wrap` дає горизонтальну прокрутку лише всередині таблиці,
- * тож на вузьких екранах не з'являється горизонтального скролу всієї сторінки.
+ * Таблиця тварин в адмін-панелі: фото, основні поля та дії редагування, архівування й відновлення.
+ * Компонент лише відображає дані; станом і запитами керує батьківський компонент. Обгортка
+ * `admin__table-wrap` обмежує горизонтальне прокручування межами таблиці.
  */
 export function AnimalsTable({ animals, pendingId, onEdit, onSetArchived }: AnimalsTableProps) {
     return (

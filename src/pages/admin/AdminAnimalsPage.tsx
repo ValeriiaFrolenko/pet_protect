@@ -13,7 +13,7 @@ import type { Animal } from '../../types/animal';
 
 type Editing = Animal | 'new' | null;
 
-/** Адмінка: таблиця тварин із пошуком, пагінацією, створенням, редагуванням і архівуванням. */
+/** Керування тваринами: пошук, пагінація, створення, редагування, архівування та відновлення. */
 export function AdminAnimalsPage() {
     const { data, isPending, isError, error, refetch } = useAdminAnimals();
     const setArchived = useSetAnimalArchived();

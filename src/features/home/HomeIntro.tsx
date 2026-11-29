@@ -2,10 +2,11 @@ import { Link } from 'react-router-dom';
 import { Decoration } from '../../components/Decoration';
 
 const RIBBON_WORDS = ['Adopt', 'Sponsor', 'Visit', 'Volunteer', 'Share', 'Care'];
-// Список рендериться двічі: анімація зсуває стрічку рівно на одну копію й зациклюється.
+// Список рендериться двічі: анімація зміщує стрічку на ширину однієї копії й повторюється без
+// видимого розриву.
 const RIBBON_COPIES = [0, 1];
 
-/** Вступний блок головної: заголовок, опис, кнопки і бігучий рядок слів. */
+/** Вступний блок головної сторінки: заголовок, опис, кнопки та стрічка слів, що рухається. */
 export function HomeIntro() {
     return (
         <section className="home-intro">

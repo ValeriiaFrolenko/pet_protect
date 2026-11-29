@@ -1,14 +1,11 @@
-/**
- * Пункт меню. Вкладені `children` утворюють підменю (використовується і в головному, і в
- * лівому меню).
- */
+/** Пункт меню. Вкладені `children` утворюють підменю. Тип спільний для головного й бічного меню. */
 export interface NavItem {
     label: string;
     to: string;
     children?: NavItem[];
 }
 
-/** Головне горизонтальне меню сайту. Пункт «Animals» має підменю з фільтрами за видом. */
+/** Головне горизонтальне меню. Пункт «Animals» має підменю з фільтрами за видом тварини. */
 export const MAIN_NAV: NavItem[] = [
     { label: 'Home', to: '/' },
     {
@@ -33,7 +30,7 @@ export const ADMIN_NAV: NavItem[] = [
     { label: 'Requests', to: '/admin/requests' },
 ];
 
-/** Пункт «Admin» для головного меню. Додається лише адміністраторам. */
+/** Пункт «Admin» головного меню. Додається лише для адміністраторів. */
 export const ADMIN_MENU_ITEM: NavItem = {
     label: 'Admin',
     to: '/admin',

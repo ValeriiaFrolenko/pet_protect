@@ -8,8 +8,8 @@ import { ShareButtons } from '../share/ShareButtons';
 import { AnimalActions } from './AnimalActions';
 
 /**
- * Сторінка тварини: фото, опис, дії, шаринг. Обробляє завантаження, «не знайдено» (404) і
- * мережеву помилку з повтором.
+ * Вміст сторінки тварини: фото, опис, дії та кнопки поширення. Обробляє стани завантаження,
+ * відсутнього запису та мережевої помилки з можливістю повтору.
  */
 export function AnimalDetails({ id }: { id: number }) {
     const { data: animal, isPending, isError, error, refetch } = useAnimal(id);

@@ -1,20 +1,20 @@
 @use 'variables' as v;
 
-// The header stays fixed, so the slider is kept low to leave room for the content.
+// Шапка нерухома, тому слайдер має невелику висоту й залишає місце для вмісту.
 .slider {
-  // Number of visible photos. Used to calculate where the photo strip starts.
+  // Кількість видимих фото. Використовується для обчислення початку смуги фотографій.
   --slider-photo-count: 3;
   --slider-height: 9rem;
 
   position: relative;
-  // A fixed height (not vh): it depends on the caption content, not on the window size.
+  // Фіксована висота (не в vh): визначається вмістом підпису, а не розміром вікна.
   height: var(--slider-height);
 
   @media (min-width: 48rem) {
     --slider-height: 9.5rem;
   }
 
-  // Landscape phones: leave most of the screen to the content.
+  // На телефонах в альбомній орієнтації більша частина екрана віддається вмісту.
   @media (max-height: 32rem) {
     --slider-height: 5.5rem;
   }
@@ -42,8 +42,8 @@
   }
 }
 
-// The text has its own area, and the photos keep a 4:3 frame at any window width,
-// so an animal stays recognizable instead of being cut to a narrow strip.
+// Текст має власну область, а фото зберігають пропорцію 4:3 за будь-якої ширини вікна, тому
+// тварина залишається впізнаваною.
 .slider__slide {
   display: flex;
   flex: 0 0 100%;
@@ -64,8 +64,8 @@
   }
 }
 
-// The caption is always a column: title, then the action button. On narrow screens the space
-// at the bottom is reserved for the control bar, so the bar never covers the button.
+// Підпис є колонкою: заголовок і кнопка дії. На вузьких екранах унизу зарезервоване місце під
+// панель керування, щоб вона не перекривала кнопку.
 .slider__caption {
   display: flex;
   flex: 1;
@@ -75,15 +75,15 @@
   min-width: 0;
   padding: 0.75rem v.$space-md 3.25rem;
 
-  // Wide screens: the control bar sits to the right of the caption (see .slider__bar),
-  // so the title and the button get the whole height.
+  // На широких екранах панель керування розташована праворуч від підпису (див. .slider__bar), тому
+  // заголовок і кнопка використовують усю висоту.
   @media (min-width: v.$breakpoint-desktop) and (min-height: 32.01rem) {
     justify-content: center;
     gap: 1.25rem;
     padding: v.$space-sm 2rem;
   }
 
-  // Short screens (landscape phones): only the title is left.
+  // На низьких екранах залишається лише заголовок.
   @media (max-height: 32rem) {
     padding-bottom: 3rem;
 
@@ -96,7 +96,7 @@
 .slider__title {
   margin: 0;
   font-family: v.$font-display;
-  // The caption column is sized for the slider height, so the title must not shrink.
+  // Колонка підпису розрахована на висоту слайдера, тому заголовок не стискається.
   flex-shrink: 0;
   max-width: 100%;
   overflow: hidden;
@@ -136,11 +136,11 @@
   height: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  // Dogs and cats usually have the head in the upper part of the picture.
+  // Голови собак і котів зазвичай у верхній частині кадру.
   object-position: 50% 30%;
 }
 
-// Fewer photos on narrower screens, so the text always has enough room.
+// На вужчих екранах показується менше фото, щоб тексту вистачало місця.
 @media (max-width: 75rem) {
   .slider__photo:nth-child(n + 3) {
     display: none;
@@ -158,8 +158,8 @@
   }
 }
 
-// The control bar never covers the photos. Narrow screens: bottom left, under the action button.
-// Wide screens: bottom of the free area, right before the photo strip.
+// Панель керування не перекриває фото. На вузьких екранах вона розташована ліворуч унизу під
+// кнопкою дії, на широких унизу вільної області перед смугою фотографій.
 .slider__bar {
   position: absolute;
   bottom: v.$space-sm;
@@ -172,10 +172,10 @@
   border-radius: v.$radius-pill;
 
   @media (min-width: v.$breakpoint-desktop) and (min-height: 32.01rem) {
-    // Each photo is 4:3 at full slider height; the gaps between photos are 0.25rem.
+    // Кожне фото має пропорцію 4:3 за повної висоти слайдера, проміжок між фото становить 0.25rem.
     right: calc(
       var(--slider-photo-count) * var(--slider-height) * 4 / 3 +
-      (var(--slider-photo-count) - 1) * 0.25rem + #{v.$space-md}
+        (var(--slider-photo-count) - 1) * 0.25rem + #{v.$space-md}
     );
     bottom: 0.75rem;
     left: auto;
@@ -215,7 +215,7 @@
   background: none;
   border: 0;
 
-  // Dots are hidden on phones: arrows give the same control.
+  // На телефонах індикатори приховані: керування забезпечують стрілки.
   @media (max-width: 30rem) {
     display: none;
   }

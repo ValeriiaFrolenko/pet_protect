@@ -1,7 +1,7 @@
 import type { AnimalListItem } from '../../types/animal';
 import type { ShelterEvent } from '../../types/event';
 
-/** Вибирає `count` найновіших доступних для усиновлення тварин. Вхідний масив не змінює. */
+/** Повертає `count` найновіших доступних тварин, не змінюючи вхідний масив. */
 export function pickFeaturedAnimals(
     animals: readonly AnimalListItem[],
     count: number,
@@ -12,7 +12,7 @@ export function pickFeaturedAnimals(
         .slice(0, count);
 }
 
-/** Вибирає `count` найближчих майбутніх подій. Вхідний масив не змінює. */
+/** Повертає `count` найближчих майбутніх подій, не змінюючи вхідний масив. */
 export function pickUpcomingEvents(
     events: readonly ShelterEvent[],
     now: Date,

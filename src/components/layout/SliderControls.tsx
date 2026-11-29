@@ -2,7 +2,10 @@ interface SliderControlsProps {
     count: number;
     index: number;
     isUserPaused: boolean;
-    /** Кнопка паузи прихована, якщо в ОС вимкнено анімації: автопрокрутки все одно немає. */
+    /**
+     * Чи показувати кнопку паузи. Якщо в ОС увімкнено зменшення руху, автопрокручування вимкнене й
+     * кнопка не потрібна.
+     */
     canPause: boolean;
     onShift: (delta: number) => void;
     onSelect: (index: number) => void;
@@ -17,7 +20,7 @@ function PlaybackIcon({ isPaused }: { isPaused: boolean }) {
     );
 }
 
-/** Панель керування слайдером: стрілки, крапки-індикатори і пауза. */
+/** Панель керування слайдером: стрілки, індикатори слайдів і пауза. */
 export function SliderControls({
     count,
     index,

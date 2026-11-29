@@ -1,4 +1,6 @@
-/** Одна «хлібна крихта». Для сторінки тварини `animalId` дозволяє підставити її ім'я. */
+/**
+ * Елемент хлібних крихт. На сторінці тварини `animalId` використовується для отримання її імені.
+ */
 export interface Crumb {
     to: string;
     label: string;
@@ -16,10 +18,7 @@ const SECTION_LABELS: ReadonlyMap<string, string> = new Map([
 
 const ID_PATTERN = /^\d+$/;
 
-/**
- * Будує хлібні крихти за адресою. Для невідомих адрес повертає порожній масив, і крихти не
- * показуються.
- */
+/** Будує хлібні крихти за шляхом. Для невідомого шляху повертає порожній масив. */
 export function buildCrumbs(pathname: string): Crumb[] {
     const segments = pathname.split('/').filter(Boolean);
 

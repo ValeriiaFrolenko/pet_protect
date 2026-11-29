@@ -5,8 +5,9 @@ import { AdoptionRequestForm } from './AdoptionRequestForm';
 import { PendingAdoptionRequest } from './PendingAdoptionRequest';
 
 /**
- * Дія «усиновити» на сторінці тварини. Залежно від стану показує: власну заявку, пояснення, що
- * вже є заявка на іншу тварину (дозволена одна активна), «недоступна» або форму заявки.
+ * Блок усиновлення на сторінці тварини. Залежно від стану показує власну заявку користувача,
+ * повідомлення про активну заявку на іншу тварину (дозволена лише одна), повідомлення про
+ * недоступність або форму нової заявки.
  */
 export function AdoptionAction({ animal }: { animal: Animal }) {
     const { data: requests, isPending, isError, error } = useMyAdoptionRequests();

@@ -6,8 +6,8 @@ const BUCKET = 'photos';
 const CACHE_SECONDS = '31536000';
 
 /**
- * Завантажує фото у сховище й повертає публічну адресу. Кеш — рік, бо ім'я файлу унікальне й
- * ніколи не перезаписується.
+ * Завантажує фото у сховище та повертає його публічну адресу. Файл кешується на рік: його ім'я
+ * унікальне й не перезаписується.
  */
 export async function uploadPhoto(folder: PhotoFolder, file: File): Promise<string> {
     const path = buildPhotoPath(folder, file.type);

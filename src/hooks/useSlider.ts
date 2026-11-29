@@ -2,21 +2,22 @@ import { useEffect, useState, type FocusEvent, type PointerEvent } from 'react';
 import { shiftIndex } from '../lib/slider';
 import { usePrefersReducedMotion } from './usePrefersReducedMotion';
 
-/** Пауза між автоматичними перемиканнями слайдів. */
+/** Інтервал автоматичного перемикання слайдів. */
 const AUTOPLAY_MS = 5000;
 
 /**
- * Стан слайдера: поточний слайд, автопрокрутка і її зупинка.
+ * Керує поточним слайдом та автопрокручуванням.
  *
- * Автопрокрутка вимикається, коли:
- * - користувач натиснув «Пауза»;
- * - над слайдером мишка (на дотикових екранах hover не враховується, див. нижче);
- * - у слайдері клавіатурний фокус;
- * - в ОС увімкнено «зменшити рух» (`prefers-reduced-motion`).
- * Це вимоги доступності (WCAG 2.2.2): рухомий вміст має зупинятися за бажанням користувача.
+ * Автопрокручування зупиняється, коли:
+ * - користувач увімкнув паузу;
+ * - вказівник миші перебуває над слайдером;
+ * - клавіатурний фокус перебуває в слайдері;
+ * - в ОС увімкнено зменшення руху (`prefers-reduced-motion`).
+ *
+ * Можливість зупинити рухомий вміст відповідає критерію WCAG 2.2.2.
  *
  * @param count - Кількість слайдів.
- * @returns Індекс, команди керування і `containerProps`, які треба розкрити на контейнері слайдера.
+ * @returns Поточний індекс, функції керування та `containerProps` для контейнера слайдера.
  */
 export function useSlider(count: number) {
     const reducedMotion = usePrefersReducedMotion();
@@ -28,8 +29,8 @@ export function useSlider(count: number) {
     const isAutoplaying =
         count > 1 && !reducedMotion && !isUserPaused && !isHovered && !hasKeyboardFocus;
 
-    // Таймер перезапускається після кожного кроку, тому ручне перемикання
-    // не «з'їдається» автоматичним одразу після кліку.
+    // Таймер перезапускається після кожної зміни слайда, тому після ручного перемикання відлік
+    // починається заново.
     useEffect(() => {
         if (!isAutoplaying) {
             return;
@@ -44,15 +45,15 @@ export function useSlider(count: number) {
 
     const shift = (delta: number) => setIndex((current) => shiftIndex(current, delta, count));
 
-    // Дотикові екрани емулюють hover при тапі й ніколи не «відпускають» його,
-    // тому паузу викликає тільки справжня мишка.
+    // Сенсорні екрани емулюють hover після дотику й не завжди його скасовують, тому паузу викликає
+    // лише вказівник миші.
     const handlePointer = (hovered: boolean) => (event: PointerEvent) => {
         if (event.pointerType === 'mouse') {
             setIsHovered(hovered);
         }
     };
 
-    // Лише фокус з клавіатури (:focus-visible) ставить на паузу: клік мишкою по кнопці — ні.
+    // Паузу вмикає лише клавіатурний фокус (:focus-visible), а не клік мишею.
     const handleFocus = (event: FocusEvent<HTMLElement>) => {
         setHasKeyboardFocus(event.target.matches(':focus-visible'));
     };

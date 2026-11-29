@@ -37,7 +37,7 @@ export function useCreateSponsorship() {
     });
 }
 
-/** Скасовує спонсорство (ставить `active = false`, історія зберігається). */
+/** Скасовує спонсорство (`active = false`) зі збереженням запису. */
 export function useCancelSponsorship() {
     const queryClient = useQueryClient();
 

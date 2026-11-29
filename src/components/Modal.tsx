@@ -8,8 +8,9 @@ interface ModalProps {
 }
 
 /**
- * Модальне вікно на нативному `<dialog>`: фокус-пастка, закриття по Escape і по кліку на фон
- * дає сам браузер. Елемент з атрибутом `data-autofocus` отримує фокус при відкритті.
+ * Модальне вікно на основі нативного `<dialog>`: утримання фокуса й закриття клавішею Escape
+ * забезпечує браузер, закриття кліком по фону реалізоване в компоненті. Елемент з атрибутом
+ * `data-autofocus` отримує фокус під час відкриття.
  */
 export function Modal({ open, title, onClose, children }: ModalProps) {
     const dialogRef = useRef<HTMLDialogElement>(null);
@@ -23,8 +24,8 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
 
         if (open && !dialog.open) {
             dialog.showModal();
-            // autoFocus від React спрацьовує при монтуванні, коли діалог ще закритий,
-            // тому фокус ставимо вручну після showModal().
+            // Атрибут autoFocus у React спрацьовує під час монтування, коли діалог ще закритий,
+            // тому фокус встановлюється вручну після showModal().
             dialog.querySelector<HTMLElement>('[data-autofocus]')?.focus();
         } else if (!open && dialog.open) {
             dialog.close();

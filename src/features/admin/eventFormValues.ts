@@ -1,11 +1,14 @@
 import type { EventInput } from '../../types/admin';
 import type { ShelterEvent } from '../../types/event';
 
+/** Максимальна довжина назви події. Збігається з обмеженням у базі. */
 export const TITLE_MAX_LENGTH = 120;
+/** Максимальна довжина місця проведення. Збігається з обмеженням у базі. */
 export const LOCATION_MAX_LENGTH = 200;
+/** Максимальна довжина опису події. Збігається з обмеженням у базі. */
 export const DESCRIPTION_MAX_LENGTH = 2000;
 
-/** Значення полів форми події (усе рядками, як у HTML-полях). */
+/** Значення полів форми події. Зберігаються рядками, як у HTML-полях. */
 export interface EventFormValues {
     title: string;
     description: string;
@@ -15,8 +18,9 @@ export interface EventFormValues {
     lng: string;
 }
 
+/** Поля форми події, що мають перевірку. */
 export type EventFormField = 'title' | 'description' | 'startsAt' | 'location' | 'lat' | 'lng';
-/** Помилки за назвою поля. Немає ключа — поле коректне. */
+/** Помилки за назвами полів. Відсутній ключ означає, що поле заповнене коректно. */
 export type EventFormErrors = Partial<Record<EventFormField, string>>;
 
 /** Початкові значення форми нової події. */
@@ -34,8 +38,8 @@ function pad(value: number): string {
 }
 
 /**
- * Перетворює ISO-дату з бази у формат поля `<input type="datetime-local">`.
- * Значення цього поля не має часового поясу й означає локальний час користувача.
+ * Перетворює дату ISO з бази у формат поля `<input type="datetime-local">`. Значення такого поля
+ * не містить часового поясу й означає локальний час користувача.
  */
 export function toDateTimeLocalValue(iso: string): string {
     const date = new Date(iso);
@@ -50,8 +54,8 @@ export function toDateTimeLocalValue(iso: string): string {
 }
 
 /**
- * Зворотне перетворення: значення `datetime-local` → ISO-рядок для бази, або `null`, якщо дата
- * некоректна.
+ * Перетворює значення `datetime-local` на рядок ISO для бази. Для некоректної дати повертає
+ * `null`.
  */
 export function fromDateTimeLocalValue(value: string): string | null {
     const date = new Date(value);
@@ -71,7 +75,7 @@ function parseCoordinate(value: string, limit: number): number | null {
     return Number.isFinite(number) && Math.abs(number) <= limit ? number : null;
 }
 
-/** Перетворює подію з бази на значення полів форми. */
+/** Перетворює запис події на значення полів форми. */
 export function eventToFormValues(event: ShelterEvent): EventFormValues {
     return {
         title: event.title,
@@ -84,8 +88,8 @@ export function eventToFormValues(event: ShelterEvent): EventFormValues {
 }
 
 /**
- * Перевіряє форму події: назва, дата, місце, координати. Порожній результат означає, що форму
- * можна зберігати.
+ * Перевіряє назву, дату, місце та координати події. Порожній результат означає, що дані можна
+ * зберігати.
  */
 export function validateEventForm(values: EventFormValues): EventFormErrors {
     const errors: EventFormErrors = {};
@@ -129,7 +133,7 @@ export function validateEventForm(values: EventFormValues): EventFormErrors {
     return errors;
 }
 
-// Викликати лише після того, як validateEventForm не повернула помилок.
+// Викликати лише тоді, коли validateEventForm не повернула помилок.
 export function toEventInput(values: EventFormValues, coverUrl: string | null): EventInput {
     return {
         title: values.title.trim(),

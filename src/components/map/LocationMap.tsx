@@ -16,8 +16,8 @@ interface LocationMapProps {
 }
 
 /**
- * Карта Leaflet із OpenStreetMap і маркером. Створюється в `useEffect` і знищується у cleanup,
- * інакше Leaflet скаржився б на повторну ініціалізацію контейнера.
+ * Карта Leaflet на основі OpenStreetMap із маркером. Створюється в `useEffect` і знищується під
+ * час очищення ефекту, щоб уникнути повторної ініціалізації контейнера.
  */
 export function LocationMap({ lat, lng, label, zoom = 15 }: LocationMapProps) {
     const containerRef = useRef<HTMLDivElement>(null);
@@ -29,8 +29,8 @@ export function LocationMap({ lat, lng, label, zoom = 15 }: LocationMapProps) {
             return;
         }
 
-        // Карта лежить усередині сторінки, що прокручується, тому колесо миші має
-        // прокручувати сторінку, а не масштабувати карту.
+        // Карта розташована на сторінці з прокручуванням, тому колесо миші прокручує сторінку, а
+        // не змінює масштаб карти.
         const instance = createMap(container, { scrollWheelZoom: false }).setView([lat, lng], zoom);
 
         tileLayer(TILE_URL, { maxZoom: MAX_ZOOM, attribution: ATTRIBUTION }).addTo(instance);

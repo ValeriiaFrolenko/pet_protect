@@ -7,12 +7,12 @@ import { describeSponsorshipError } from './errorMessages';
 
 const MIN_AMOUNT = 1;
 const MAX_AMOUNT = 10000;
-/** Швидкі суми у гривнях: щоб більшість людей обирала одним дотиком. */
+/** Швидкий вибір суми щомісячного внеску в гривнях. */
 const PRESET_AMOUNTS = [100, 250, 500];
 
 /**
- * Кнопка «Sponsor» і модальне вікно з формою щомісячного внеску.
- * Сума перевіряється на клієнті (діапазон), а остаточну перевірку робить база даних.
+ * Кнопка «Sponsor» і модальна форма щомісячного внеску. Клієнт перевіряє діапазон суми для
+ * зручності користувача; обов'язкове обмеження забезпечує база даних.
  */
 export function SponsorshipForm({ animal }: { animal: Animal }) {
     const amountId = useId();
@@ -25,7 +25,7 @@ export function SponsorshipForm({ animal }: { animal: Animal }) {
 
     const close = () => setIsOpen(false);
 
-    // Попередня помилка не повинна «прилипати» до наступного відкриття вікна.
+    // Скидає помилку попередньої спроби перед повторним відкриттям вікна.
     const open = () => {
         createSponsorship.reset();
         setIsOpen(true);

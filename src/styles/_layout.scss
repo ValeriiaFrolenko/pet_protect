@@ -30,7 +30,7 @@
   font-size: 0.85rem;
 }
 
-// Phones: only the arrow is shown, so the bar stays in one row.
+// На телефонах видно лише стрілку, щоб панель уміщувалася в один рядок.
 .banner-toggle__text {
   @media (max-width: 40rem) {
     position: absolute;
@@ -42,7 +42,7 @@
   }
 }
 
-// Below the desktop breakpoint the side menu is stacked above the content.
+// На екранах, вужчих за десктопну точку перелому, бічний блок розташований над вмістом.
 .layout__body {
   display: flex;
   flex-direction: column;
@@ -62,7 +62,7 @@
 }
 
 .layout__content {
-  // Keeps absolutely positioned children inside the scroll container.
+  // Утримує абсолютно позиціоновані елементи в межах контейнера прокручування.
   position: relative;
   display: flex;
   flex: 1;

@@ -3,7 +3,8 @@
 $side-nav-width: 256px;
 $side-nav-indent: 16px;
 
-// Лише широкі екрани. На телефонах те саме дерево лежить усередині кнопки «Menu» (MainNav).
+// Лише для широких екранів. На телефонах те саме дерево розміщене в панелі кнопки «Menu»
+// (MainNav).
 .side-nav {
   display: none;
 
@@ -17,7 +18,7 @@ $side-nav-indent: 16px;
   }
 }
 
-// Прокручується лише панель, решта сторінки стоїть на місці.
+// Прокручується лише панель меню, решта сторінки залишається нерухомою.
 .side-nav__panel {
   flex: 1;
   min-height: 0;
@@ -26,7 +27,7 @@ $side-nav-indent: 16px;
   overscroll-behavior: contain;
 }
 
-// Згортає колонку у вузьку смужку з кнопкою, що повертає меню.
+// Кнопка згортає колонку у вузьку смугу, з якої меню можна відновити.
 .side-nav__collapse {
   flex: 0 0 auto;
   align-self: flex-end;
@@ -66,7 +67,7 @@ $side-nav-indent: 16px;
   list-style: none;
 }
 
-// Every nesting level adds one indent step to the left padding.
+// Кожен рівень вкладеності збільшує лівий відступ на один крок.
 .side-nav__row {
   display: flex;
   align-items: center;

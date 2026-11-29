@@ -12,8 +12,8 @@ interface GalleryLightboxProps {
 }
 
 /**
- * Перегляд фото у вікні: кнопки «Previous / Next», стрілки клавіатури, перехід на профіль
- * тварини.
+ * Вікно перегляду фото з кнопками «Previous» і «Next», керуванням стрілками клавіатури та
+ * переходом на сторінку тварини.
  */
 export function GalleryLightbox({ items, index, onIndexChange, onClose }: GalleryLightboxProps) {
     const item = index === null ? null : (items[index] ?? null);
@@ -25,7 +25,8 @@ export function GalleryLightbox({ items, index, onIndexChange, onClose }: Galler
         }
     };
 
-    // Фокус може бути де завгодно всередині діалогу, тому стрілки ловимо на рівні document.
+    // Фокус може бути на будь-якому елементі діалогу, тому натискання стрілок обробляються на
+    // рівні document.
     const handleArrowKey = useEffectEvent((event: KeyboardEvent) => {
         if (event.key === 'ArrowLeft') {
             show(-1);

@@ -1,4 +1,4 @@
-// jsdom does not implement the modal methods of <dialog>.
+// jsdom не реалізує методи модального режиму елемента <dialog>.
 export function stubDialog(): void {
     HTMLDialogElement.prototype.showModal = function showModal() {
         this.open = true;

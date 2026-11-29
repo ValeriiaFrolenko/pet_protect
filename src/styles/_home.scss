@@ -72,7 +72,7 @@
   }
 }
 
-// Narrow screens: decorations move into the corners, away from the title.
+// На вузьких екранах декоративні елементи переміщуються в кути, щоб не перекривати заголовок.
 @media (max-width: 40rem) {
   .home-intro__flower,
   .home-intro__spark {
@@ -81,7 +81,7 @@
   }
 }
 
-// The ribbon is wider than the card, so its tilted ends stay hidden.
+// Стрічка ширша за картку, щоб її нахилені краї залишалися поза видимою областю.
 .ribbon {
   align-self: stretch;
   margin: v.$space-xl (-(v.$space-xl)) v.$space-lg;

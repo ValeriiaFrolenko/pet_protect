@@ -9,7 +9,7 @@ interface PhotoFieldProps {
 }
 
 /**
- * Поле вибору фото з попереднім переглядом поточного. Файл перевіряється за типом і розміром у
+ * Поле вибору фото з переглядом поточного зображення. Тип і розмір файлу перевіряє
  * `validatePhoto`.
  */
 export function PhotoField({ label, currentUrl, error, onChange }: PhotoFieldProps) {

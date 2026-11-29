@@ -1,7 +1,7 @@
-/** Вид сповіщення: заявку схвалено або відхилено. */
+/** Тип сповіщення: заявку схвалено або відхилено. */
 export type NotificationType = 'approved' | 'rejected';
 
-/** Сповіщення користувачу про рішення за заявкою. */
+/** Сповіщення користувача про рішення щодо заявки. */
 export interface AppNotification {
     id: number;
     animal_id: number;

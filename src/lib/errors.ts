@@ -1,4 +1,4 @@
-/** Тип помилки застосунку. За ним інтерфейс вибирає повідомлення і чи пропонувати повтор. */
+/** Тип помилки застосунку, за яким інтерфейс обирає повідомлення. */
 export type AppErrorKind = 'network' | 'unauthorized' | 'conflict' | 'not_found' | 'unknown';
 
 const MESSAGES: Readonly<Record<AppErrorKind, string>> = {
@@ -18,8 +18,8 @@ const KIND_BY_CODE: Readonly<Record<string, AppErrorKind>> = {
 };
 
 /**
- * Помилка застосунку з типом `kind`. Усі помилки Supabase перетворюються на неї, тож інтерфейс
- * не залежить від формату відповіді бази.
+ * Помилка застосунку з типом `kind`. До неї зводяться помилки запитів до бази, тому інтерфейс не
+ * залежить від формату відповідей Supabase.
  */
 export class AppError extends Error {
     readonly kind: AppErrorKind;
@@ -37,8 +37,8 @@ interface SupabaseErrorLike {
 }
 
 /**
- * Перетворює помилку Supabase на `AppError`. Немає коду помилки = запит не дійшов до бази,
- * тобто мережева проблема.
+ * Перетворює помилку Supabase на `AppError`. Відсутність коду трактується як мережева помилка:
+ * запит не дійшов до бази.
  */
 export function toAppError(error: SupabaseErrorLike): AppError {
     if (!error.code) {

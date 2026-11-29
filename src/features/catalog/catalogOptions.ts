@@ -25,7 +25,7 @@ export const SORT_OPTIONS: readonly SelectOption<CatalogParams['sort']>[] = [
     { value: 'age_desc', label: 'Oldest first' },
 ];
 
-/** Значення фільтрів «за замовчуванням»; використовується для кнопки «Reset filters». */
+/** Значення фільтрів за замовчуванням; застосовуються кнопкою «Reset filters». */
 export const FILTER_DEFAULTS = {
     search: '',
     species: 'all',

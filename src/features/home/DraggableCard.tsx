@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useDraggable } from '../../hooks/useDraggable';
 
-/** Картка, яку можна перетягувати мишкою в межах `.friend-board`. */
+/** Картка, яку можна перетягувати вказівником у межах `.friend-board`. */
 export function DraggableCard({ children }: { children: ReactNode }) {
     const { offset, isDragging, handlers } = useDraggable('.friend-board');
 
@@ -9,7 +9,7 @@ export function DraggableCard({ children }: { children: ReactNode }) {
         <li
             className={isDragging ? 'friend-board__item is-dragging' : 'friend-board__item'}
             style={{ translate: `${offset.x}px ${offset.y}px` }}
-            // Нативне перетягування посилання чи картинки перехопило б керування вказівником.
+            // Вимикає нативне перетягування посилань і зображень, яке перехоплює події вказівника.
             onDragStart={(event) => event.preventDefault()}
             {...handlers}
         >

@@ -59,11 +59,11 @@ textarea.field__control {
   }
 }
 
-// Button levels:
-//   .button--primary  the main action of a block, at most one per block
-//   .button           a secondary action
-//   .button--quiet    utility actions: sign out, reset, share, close, cancel a dialog
-//   .button--danger   actions that undo something the user has done
+// Рівні кнопок:
+//   .button--primary  основна дія блоку, не більше однієї на блок
+//   .button           другорядна дія
+//   .button--quiet    службові дії: вихід, скидання, поширення, закриття, скасування діалогу
+//   .button--danger   дії, що скасовують або прибирають створене
 .button--primary {
   color: v.$color-surface;
   background: v.$color-accent;
@@ -97,7 +97,7 @@ textarea.field__control {
   }
 }
 
-// A selected value in a group of equal choices (page numbers, preset amounts).
+// Вибране значення в групі рівнозначних варіантів (номери сторінок, готові суми).
 .button--option {
   border-color: v.$color-border;
 

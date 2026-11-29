@@ -10,13 +10,12 @@ interface DragSession {
 }
 
 /**
- * Дозволяє пересувати елемент мишкою або пером усередині контейнера `boundsSelector`.
- * Дотик навмисно ігнорується, щоб свайп по елементу, як і раніше, прокручував сторінку.
- * Рух менший за {@link DRAG_THRESHOLD_PX} вважається кліком, тому посилання всередині
- * елемента лишаються клікабельними.
+ * Дає змогу переміщувати елемент мишею або пером у межах контейнера `boundsSelector`. Сенсорне
+ * введення ігнорується, щоб жест по елементу прокручував сторінку. Рух, менший за {@link
+ * DRAG_THRESHOLD_PX}, вважається кліком, тому посилання всередині елемента працюють.
  *
- * @param boundsSelector - CSS-селектор найближчого предка, за межі якого елемент не вийде.
- * @returns Зсув `offset`, ознаку `isDragging` і обробники подій для елемента.
+ * @param boundsSelector - CSS-селектор найближчого предка, що обмежує переміщення.
+ * @returns Зміщення `offset`, ознака `isDragging` та обробники подій елемента.
  */
 export function useDraggable(boundsSelector: string) {
     const [offset, setOffset] = useState<Offset>({ x: 0, y: 0 });
@@ -75,7 +74,7 @@ export function useDraggable(boundsSelector: string) {
         setIsDragging(false);
     };
 
-    // Перетягування, що закінчилось над посиланням, не повинно це посилання відкривати.
+    // Клік, що завершує перетягування над посиланням, не повинен відкривати це посилання.
     const onClickCapture = (event: MouseEvent<HTMLElement>) => {
         if (suppressClick.current) {
             event.preventDefault();

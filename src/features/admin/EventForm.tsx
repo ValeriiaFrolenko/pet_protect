@@ -20,7 +20,7 @@ interface EventFormProps {
 }
 
 /**
- * Форма створення / редагування події. Валідація — у `validateEventForm`, збереження — у
+ * Форма створення та редагування події. Перевірку виконує `validateEventForm`, збереження
  * `useSaveEvent`.
  */
 export function EventForm({ event, onDone }: EventFormProps) {

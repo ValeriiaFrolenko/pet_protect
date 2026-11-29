@@ -5,7 +5,7 @@ import type { AppNotification } from '../types/notification';
 const COLUMNS = 'id, animal_id, type, read_at, created_at, animal:animals(name)';
 const RECENT_LIMIT = 20;
 
-/** Останні 20 сповіщень поточного користувача (чужих не віддає RLS). */
+/** Повертає останні 20 сповіщень поточного користувача. Доступ до чужих записів блокує RLS. */
 export async function fetchNotifications(): Promise<AppNotification[]> {
     const { data, error } = await supabase
         .from('notifications')
@@ -20,7 +20,7 @@ export async function fetchNotifications(): Promise<AppNotification[]> {
     return data as unknown as AppNotification[];
 }
 
-/** Позначає сповіщення прочитаним. Уже прочитані не чіпає. */
+/** Позначає сповіщення прочитаним. Уже прочитані записи не змінюються. */
 export async function markNotificationRead(notificationId: number): Promise<void> {
     const { error } = await supabase
         .from('notifications')

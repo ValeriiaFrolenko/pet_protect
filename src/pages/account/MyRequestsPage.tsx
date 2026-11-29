@@ -6,7 +6,7 @@ import { useMyAdoptionRequestsWithAnimal } from '../../hooks/useAdoption';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import { formatAdoptionStatus, formatDateTime } from '../../lib/format';
 
-/** Заявки поточного користувача на усиновлення зі статусами. */
+/** Заявки поточного користувача на усиновлення та їхні статуси. */
 export function MyRequestsPage() {
     const { data, isPending, isError, error, refetch } = useMyAdoptionRequestsWithAnimal();
 

@@ -17,7 +17,7 @@
   font-size: 0.9rem;
 }
 
-// Quiet buttons still need a visible outline here, so they do not read as plain text.
+// Службові кнопки в цьому блоці мають видимий контур, щоб не сприйматися як звичайний текст.
 .share .button--quiet {
   border-color: v.$color-border;
 }

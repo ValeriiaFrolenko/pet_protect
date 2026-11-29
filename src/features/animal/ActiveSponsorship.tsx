@@ -5,7 +5,7 @@ import type { Animal } from '../../types/animal';
 import type { Sponsorship } from '../../types/sponsorship';
 import { describeSponsorshipError } from './errorMessages';
 
-/** Поточне спонсорство користувача з кнопкою скасування (із підтвердженням). */
+/** Активне спонсорство користувача з кнопкою скасування, що потребує підтвердження. */
 export function ActiveSponsorship({
     animal,
     sponsorship,

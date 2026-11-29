@@ -3,13 +3,13 @@ import { useAuth } from '../features/auth/useAuth';
 import { fetchIsAdmin } from '../repositories/adminRepository';
 import type { AppError } from '../lib/errors';
 
-/** Ключі кешу адмін-даних. */
+/** Ключі кешу даних про права адміністратора. */
 export const adminKeys = {
     isAdmin: (userId: string | undefined) => ['admin', 'is-admin', userId] as const,
 };
 
 /**
- * Чи є поточний користувач адміністратором. Результат лише керує інтерфейсом, доступ до даних
+ * Визначає, чи є користувач адміністратором. Результат керує лише інтерфейсом; доступ до даних
  * захищає RLS.
  */
 export function useIsAdmin() {
@@ -24,8 +24,8 @@ export function useIsAdmin() {
 
     return {
         isAdmin: query.data === true,
-        // Вимкнений запит завжди лишається в стані pending, тому «завантаження»
-        // має сенс лише для користувача, що увійшов.
+        // Вимкнений запит залишається у стані pending, тому ознака завантаження враховується лише
+        // для авторизованого користувача.
         isLoading: Boolean(user) && query.isPending,
         isError: query.isError,
         error: query.error,

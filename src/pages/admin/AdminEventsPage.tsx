@@ -15,7 +15,7 @@ import type { ShelterEvent } from '../../types/event';
 
 type Editing = ShelterEvent | 'new' | null;
 
-/** Адмінка: події з пошуком, пагінацією, створенням, редагуванням і видаленням. */
+/** Керування подіями: пошук, пагінація, створення, редагування та видалення. */
 export function AdminEventsPage() {
     const { data, isPending, isError, error, refetch } = useEvents();
     const deleteEvent = useDeleteEvent();

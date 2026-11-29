@@ -13,8 +13,8 @@ import { SideNav } from './SideNav';
 import { SiteFooter } from './SiteFooter';
 
 /**
- * Каркас сторінки: нерухома шапка (банер + меню), ліве меню, хлібні крихти і блок контенту, що
- * прокручується окремо. Висота — `100dvh`, тому прокручується лише `<main>`, а не вікно.
+ * Каркас сторінки: нерухома шапка (банер і меню), бічне меню, хлібні крихти та область вмісту.
+ * Висота каркаса дорівнює `100dvh`, тому прокручується лише `<main>`, а не вікно.
  */
 export function Layout() {
     const { pathname } = useLocation();
@@ -22,8 +22,8 @@ export function Layout() {
     const contentRef = useRef<HTMLElement>(null);
     const [isBannerHidden, toggleBanner] = useStoredFlag('pet-protect.banner-hidden');
 
-    // Прокручується блок контенту, а не вікно, тому браузер сам не скидає прокрутку
-    // при переході на іншу сторінку. Робимо це вручну.
+    // Оскільки прокручується область вмісту, а не вікно, браузер не скидає позицію прокручування
+    // під час переходу між сторінками. Це виконується вручну.
     useLayoutEffect(() => {
         contentRef.current?.scrollTo({ top: 0 });
     }, [pathname]);
@@ -48,9 +48,11 @@ export function Layout() {
                     <Breadcrumbs />
                     <main ref={contentRef} className="layout__content">
                         <div className="page layout__page">
-                            {/* key={pathname}: після помилки перехід на іншу сторінку скидає boundary. */}
+                            {/* key={pathname}: перехід на іншу сторінку скидає стан помилки
+                               ErrorBoundary. */}
                             <ErrorBoundary key={pathname} fallback={<PageCrash />}>
-                                {/* Шапка і меню лишаються на місці, поки вантажиться чанк сторінки. */}
+                                {/* Під час завантаження чанка сторінки шапка й меню залишаються на
+                                   екрані. */}
                                 <Suspense fallback={<LoadingState />}>
                                     <Outlet />
                                 </Suspense>

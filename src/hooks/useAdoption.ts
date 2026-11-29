@@ -14,6 +14,7 @@ import type {
     CreateAdoptionRequestInput,
 } from '../types/adoption';
 
+/** Ключі кешу заявок на усиновлення. */
 export const adoptionKeys = {
     all: ['adoption-requests'] as const,
     mine: (userId: string | undefined) => ['adoption-requests', userId] as const,
@@ -21,6 +22,7 @@ export const adoptionKeys = {
         ['adoption-requests', userId, 'with-animal'] as const,
 };
 
+/** Заявки поточного користувача на усиновлення. */
 export function useMyAdoptionRequests() {
     const { user } = useAuth();
 
@@ -37,6 +39,7 @@ export function useMyAdoptionRequests() {
     });
 }
 
+/** Заявки поточного користувача зі скороченими даними тварин. */
 export function useMyAdoptionRequestsWithAnimal() {
     const { user } = useAuth();
 
@@ -62,6 +65,7 @@ function useRefreshAdoptionData() {
     };
 }
 
+/** Надсилає заявку на усиновлення та оновлює списки заявок і тварин. */
 export function useCreateAdoptionRequest() {
     return useMutation<AdoptionRequest, AppError, CreateAdoptionRequestInput>({
         mutationFn: createAdoptionRequest,
@@ -69,6 +73,7 @@ export function useCreateAdoptionRequest() {
     });
 }
 
+/** Скасовує заявку на усиновлення та оновлює списки заявок і тварин. */
 export function useCancelAdoptionRequest() {
     return useMutation<AdoptionRequest, AppError, number>({
         mutationFn: cancelAdoptionRequest,

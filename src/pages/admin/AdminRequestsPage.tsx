@@ -10,7 +10,7 @@ import { RequestsTable } from '../../features/admin/RequestsTable';
 import { useAdminRequests, useDecideRequest } from '../../hooks/useAdminRequests';
 import { paginate } from '../../lib/paginate';
 
-/** Адмінка: заявки на усиновлення з фільтром за статусом і рішеннями «схвалити / відхилити». */
+/** Заявки на усиновлення з фільтром за статусом і можливістю схвалити або відхилити. */
 export function AdminRequestsPage() {
     const { data, isPending, isError, error, refetch } = useAdminRequests();
     const decide = useDecideRequest();

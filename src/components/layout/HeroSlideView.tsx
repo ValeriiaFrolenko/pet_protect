@@ -3,16 +3,18 @@ import type { HeroSlide } from '../../app/heroSlides';
 
 interface HeroSlideViewProps {
     slide: HeroSlide;
-    /** Номер слайда для скрінрідерів, від 1. */
+    /** Порядковий номер слайда для скрінрідерів, починаючи з 1. */
     position: number;
     count: number;
-    /** Видимий слайд. Решта «inert»: недоступні для фокуса і скрінрідера. */
+    /**
+     * Чи видимий слайд. Невидимі слайди отримують `inert` і недоступні для фокуса та скрінрідера.
+     */
     isActive: boolean;
-    /** Перший слайд — це LCP-елемент сторінки, його фото вантажимо з високим пріоритетом. */
+    /** Фото першого слайда є кандидатом на LCP, тому завантажується з високим пріоритетом. */
     isFirst: boolean;
 }
 
-/** Один слайд: підпис із кнопкою дії та смужка фото тварин. */
+/** Слайд банера: заголовок, кнопка дії та фотографії тварин. */
 export function HeroSlideView({ slide, position, count, isActive, isFirst }: HeroSlideViewProps) {
     return (
         <li
@@ -37,7 +39,7 @@ export function HeroSlideView({ slide, position, count, isActive, isFirst }: Her
                         alt=""
                         width={160}
                         height={120}
-                        // Фото неактивних слайдів не конкурують із LCP за канал під час завантаження.
+                        // Фото інших слайдів не повинні конкурувати з LCP за пропускну здатність.
                         loading={isFirst ? 'eager' : 'lazy'}
                         decoding="async"
                         fetchPriority={isFirst ? 'high' : 'low'}

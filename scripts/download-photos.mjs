@@ -1,18 +1,18 @@
-// Downloads photos for the shelter into public/img and points seed.sql at them.
+// Завантажує фото для притулку в public/img і прописує шляхи до них у seed.sql.
 //
-// Run from the project root:
+// Запуск із кореня проєкту:
 //   npm i -D sharp
-//   node scripts/download-photos.mjs                  (downloads only missing files)
-//   node scripts/download-photos.mjs --force          (downloads everything again)
-//   node scripts/download-photos.mjs --only=rex,coco  (downloads and overwrites only these)
+//   node scripts/download-photos.mjs                  (лише відсутні файли)
+//   node scripts/download-photos.mjs --force          (усі файли повторно)
+//   node scripts/download-photos.mjs --only=rex,coco  (лише вказані, з перезаписом)
 //
-// Sources:
-//   - Dog CEO API (https://dog.ceo/dog-api/)        dogs by breed
-//   - TheCatAPI (https://thecatapi.com/)            cats by breed
-//   - Unsplash CDN (Unsplash License, free to use)  rabbit
+// Джерела:
+//   - Dog CEO API (https://dog.ceo/dog-api/)          собаки за породами
+//   - TheCatAPI (https://thecatapi.com/)              коти за породами
+//   - Unsplash CDN (Unsplash License)                 кролик
 //
-// Animal photos keep their original aspect ratio (only the size is limited), so the
-// catalog and the gallery still get images of different dimensions.
+// Фото тварин зберігають початкові пропорції (обмежується лише розмір), тому каталог і галерея
+// отримують зображення різних розмірів.
 
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -35,9 +35,9 @@ const UPDATE_SQL_PATH = path.join(ROOT, 'supabase', 'update-photo-urls.sql');
 
 const ANIMAL_MAX_SIDE = 800;
 
-// source.kind: 'dog' (Dog CEO breed or a list of breeds to try, empty = random),
-// 'cat' (TheCatAPI breed id, empty = random),
-// 'unsplash' (the "photo-..." part of the images.unsplash.com address).
+// source.kind: 'dog' (порода Dog CEO або список порід для перебору; порожнє значення означає
+// випадкову), 'cat' (ідентифікатор породи TheCatAPI; порожнє значення означає випадкову),
+// 'unsplash' (частина "photo-..." адреси images.unsplash.com).
 const ANIMALS = [
   { name: 'Rex', slug: 'rex', source: { kind: 'dog', breed: ['germanshepherd', 'shepherd', 'malinois'] } },
   { name: 'Bella', slug: 'bella', source: { kind: 'dog', breed: 'labrador' } },
@@ -86,8 +86,8 @@ async function exists(filePath) {
   }
 }
 
-// --only overwrites the listed files and skips the others; --force overwrites everything;
-// without flags only missing files are downloaded.
+// З --only перезаписуються лише вказані файли, з --force усі. Без прапорців завантажуються тільки
+// відсутні файли.
 function shouldSkip(slug, fileExists) {
   if (ONLY.size > 0) {
     return !ONLY.has(slug);
@@ -126,7 +126,7 @@ function loadDogBreeds() {
   return dogBreedsPromise;
 }
 
-// Dog CEO has no stable breed names, so every candidate is checked against its breed list.
+// Назви порід у Dog CEO нестабільні, тому кожен варіант звіряється з актуальним списком порід.
 async function resolveDogBreed(candidates) {
   const breeds = await loadDogBreeds();
 
@@ -172,7 +172,8 @@ async function findCatUrl(breed) {
   return data[0].url;
 }
 
-// images.unsplash.com is the public image CDN: it needs no login and resizes on request.
+// images.unsplash.com є публічним CDN зображень: не потребує авторизації та змінює розмір на
+// запит.
 function unsplashImageUrl(photo, width) {
   return `https://images.unsplash.com/${photo}?fm=jpg&q=85&w=${width}&fit=max`;
 }
@@ -238,7 +239,7 @@ async function patchSeed() {
   console.log('updated supabase/seed.sql');
 }
 
-// For a database that is already seeded: run this file in the Supabase SQL Editor.
+// Для вже заповненої бази: виконайте цей файл у Supabase SQL Editor.
 async function writeUpdateSql() {
   const lines = ANIMALS.map(
     (animal) =>

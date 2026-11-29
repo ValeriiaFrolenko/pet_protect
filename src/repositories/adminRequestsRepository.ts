@@ -5,7 +5,10 @@ import type { AdminAdoptionRequest, DecideRequestInput } from '../types/admin';
 const COLUMNS =
     'id, animal_id, user_id, requester_email, message, status, created_at, animal:animals(name)';
 
-/** Усі заявки з поштою заявника й іменем тварини (лише для адмінів: політика RLS). */
+/**
+ * Повертає всі заявки з поштою заявника та ім'ям тварини. Доступ лише для адміністраторів
+ * забезпечує RLS.
+ */
 export async function fetchAdminRequests(): Promise<AdminAdoptionRequest[]> {
     const { data, error } = await supabase
         .from('adoption_requests')
@@ -20,8 +23,8 @@ export async function fetchAdminRequests(): Promise<AdminAdoptionRequest[]> {
 }
 
 /**
- * Записує рішення адміна. Сам запис не змінює тварину: це робить тригер у базі, тож стан не
- * розходиться.
+ * Зберігає рішення адміністратора. Статус тварини змінює тригер бази в тій самій транзакції, тому
+ * дані залишаються узгодженими.
  */
 export async function decideRequest({
     requestId,

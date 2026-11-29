@@ -5,7 +5,7 @@ import { UpcomingEvents } from '../features/home/UpcomingEvents';
 import { WhyItMatters } from '../features/home/WhyItMatters';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
-/** Головна сторінка (лендінг). */
+/** Головна сторінка. */
 export function HomePage() {
     useDocumentTitle();
 

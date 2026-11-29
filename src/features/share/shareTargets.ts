@@ -1,17 +1,17 @@
-/** Що саме поширюємо: адреса й заголовок. */
+/** Вміст для поширення: адреса та заголовок. */
 export interface ShareContent {
     url: string;
     title: string;
 }
 
-/** Соцмережа для шарингу: підпис і функція побудови посилання. */
+/** Соціальна мережа: назва та функція побудови посилання для поширення. */
 export interface ShareTarget {
     id: string;
     label: string;
     buildHref: (content: ShareContent) => string;
 }
 
-/** Список соцмереж. Щоб додати нову, достатньо додати об'єкт з `buildHref`. */
+/** Підтримувані соціальні мережі. Щоб додати нову, додайте об'єкт із `buildHref`. */
 export const SHARE_TARGETS: readonly ShareTarget[] = [
     {
         id: 'facebook',

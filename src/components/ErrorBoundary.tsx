@@ -10,8 +10,8 @@ interface ErrorBoundaryState {
 }
 
 /**
- * Ловить помилки рендеру дочірніх компонентів і показує `fallback` замість «білого екрана».
- * Для класових компонентів іншого способу в React немає.
+ * Перехоплює помилки рендерингу дочірніх компонентів і показує `fallback` замість порожньої
+ * сторінки. React підтримує це лише в класових компонентах.
  */
 export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
     state: ErrorBoundaryState = { hasError: false };

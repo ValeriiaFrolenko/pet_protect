@@ -7,14 +7,14 @@ function includesQuery(query: string, ...fields: (string | null)[]): boolean {
     return fields.some((field) => (field ?? '').toLowerCase().includes(query));
 }
 
-/** Шукає тварин за іменем і породою без урахування регістру. */
+/** Шукає тварин за ім'ям і породою без урахування регістру. */
 export function filterAnimals<T extends Animal>(animals: readonly T[], search: string): T[] {
     const query = search.trim().toLowerCase();
 
     return animals.filter((animal) => query === '' || includesQuery(query, animal.name, animal.breed));
 }
 
-/** Шукає події за назвою й місцем. Найновіші події йдуть першими. */
+/** Шукає події за назвою та місцем проведення. Результат відсортований від найпізнішої дати. */
 export function filterEvents(events: readonly ShelterEvent[], search: string): ShelterEvent[] {
     const query = search.trim().toLowerCase();
 
@@ -23,10 +23,10 @@ export function filterEvents(events: readonly ShelterEvent[], search: string): S
         .sort((a, b) => b.starts_at.localeCompare(a.starts_at));
 }
 
-/** Фільтр заявок за статусом або `all`. */
+/** Фільтр заявок: конкретний статус або `all`. */
 export type RequestFilter = AdoptionRequestStatus | 'all';
 
-/** Залишає заявки з потрібним статусом. */
+/** Повертає заявки з вибраним статусом. */
 export function filterRequests(
     requests: readonly AdminAdoptionRequest[],
     status: RequestFilter,

@@ -2,7 +2,7 @@ import { useParams } from 'react-router-dom';
 import { AnimalDetails } from '../features/animal/AnimalDetails';
 import { NotFoundPage } from './NotFoundPage';
 
-/** Сторінка `/animals/:animalId`. Некоректний `id` в адресі дає 404. */
+/** Сторінка `/animals/:animalId`. Для некоректного `id` показує 404. */
 export function AnimalPage() {
     const { animalId } = useParams();
     const id = Number(animalId);

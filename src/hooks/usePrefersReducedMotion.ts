@@ -13,8 +13,8 @@ function getSnapshot(): boolean {
 }
 
 /**
- * Чи просить користувач в ОС менше анімацій. Підписка через `useSyncExternalStore`, тому
- * значення оновлюється на льоту. На сервері повертає `false`.
+ * Визначає, чи ввімкнено в ОС зменшення анімацій. Завдяки `useSyncExternalStore` зміна
+ * налаштування враховується без перезавантаження. Під час серверного рендерингу повертає `false`.
  */
 export function usePrefersReducedMotion(): boolean {
     return useSyncExternalStore(subscribe, getSnapshot, () => false);

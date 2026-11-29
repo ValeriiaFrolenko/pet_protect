@@ -6,17 +6,19 @@ import type { AppError } from '../lib/errors';
 import type { AnimalInput } from '../types/admin';
 import type { AdminAnimal } from '../types/animal';
 
-/** Ключ кешу адмінського списку тварин. */
+/** Ключ кешу списку тварин в адмін-панелі. */
 export const adminAnimalsKey = [...animalsKeys.all, 'admin'] as const;
 
-/** Дані для збереження тварини: `id` (або `null` для нової), поля і необов'язкове нове фото. */
+/**
+ * Дані для збереження тварини: `id` (`null` для нового запису), поля та необов'язкове нове фото.
+ */
 export interface SaveAnimalRequest {
     id: number | null;
     input: AnimalInput;
     photo: File | null;
 }
 
-/** Повний список тварин для адмінки (з описом). */
+/** Повний список тварин з описами для адмін-панелі. */
 export function useAdminAnimals() {
     return useQuery<AdminAnimal[], AppError>({
         queryKey: adminAnimalsKey,
@@ -27,16 +29,16 @@ export function useAdminAnimals() {
 function useRefreshAnimals() {
     const queryClient = useQueryClient();
 
-    // Ключ адмінського списку починається з ключа публічних списків,
-    // тому один виклик оновлює обидва.
+    // Ключ адмінського списку починається з ключа публічних списків, тому одна інвалідація оновлює
+    // всі.
     return () => {
         void queryClient.invalidateQueries({ queryKey: animalsKeys.all });
     };
 }
 
 /**
- * Створює або оновлює тварину. Нове фото спочатку завантажується в сховище, потім його адреса
- * записується в рядок.
+ * Створює або оновлює тварину. Нове фото спочатку завантажується у сховище, після чого його адреса
+ * записується в рядок таблиці.
  */
 export function useSaveAnimal() {
     return useMutation<AdminAnimal, AppError, SaveAnimalRequest>({
@@ -50,11 +52,13 @@ export function useSaveAnimal() {
     });
 }
 
+/** Параметри архівування або відновлення тварини. */
 export interface ArchiveAnimalRequest {
     id: number;
     isArchived: boolean;
 }
 
+/** Архівує або відновлює тварину та оновлює списки тварин. */
 export function useSetAnimalArchived() {
     return useMutation<AdminAnimal, AppError, ArchiveAnimalRequest>({
         mutationFn: ({ id, isArchived }) => setAnimalArchived(id, isArchived),

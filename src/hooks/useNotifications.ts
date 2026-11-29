@@ -15,7 +15,7 @@ export const notificationsKeys = {
     mine: (userId: string | undefined) => ['notifications', userId] as const,
 };
 
-/** Сповіщення користувача, кількість непрочитаних і підписка на нові через Realtime. */
+/** Сповіщення користувача, кількість непрочитаних і підписка на нові через Supabase Realtime. */
 export function useNotifications() {
     const { user } = useAuth();
     const queryClient = useQueryClient();
@@ -27,8 +27,8 @@ export function useNotifications() {
         enabled: Boolean(user),
     });
 
-    // Нові рядки приходять через Supabase Realtime, тому лічильник на дзвіночку
-    // оновлюється в усіх відкритих вкладках без перезавантаження сторінки.
+    // Realtime повідомляє про нові записи, тому лічильник оновлюється в усіх відкритих вкладках
+    // без перезавантаження сторінки.
     useEffect(() => {
         if (!userId) {
             return;
@@ -63,7 +63,7 @@ export function useNotifications() {
     };
 }
 
-/** Позначає одне сповіщення прочитаним. */
+/** Позначає сповіщення прочитаним. */
 export function useMarkNotificationRead() {
     const { user } = useAuth();
     const queryClient = useQueryClient();

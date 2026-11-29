@@ -4,10 +4,10 @@ import { HeroSlideView } from './HeroSlideView';
 import { SliderControls } from './SliderControls';
 
 /**
- * Слайдер у шапці сайту з автопрокруткою. Уся логіка (індекс, пауза, таймер) живе
- * в хуку `useSlider`, окремі слайди — у `HeroSlideView`, кнопки — у `SliderControls`.
+ * Слайдер у шапці сайту з автопрокручуванням. Логіка (поточний індекс, пауза, таймер) міститься в
+ * хуку `useSlider`, слайди рендерить `HeroSlideView`, елементи керування `SliderControls`.
  *
- * @param id - Ідентифікатор для `aria-controls` кнопки «сховати банер».
+ * @param id - Ідентифікатор для атрибута `aria-controls` кнопки приховування банера.
  */
 export function HeroSlider({ id }: { id: string }) {
     const count = HERO_SLIDES.length;
@@ -29,7 +29,7 @@ export function HeroSlider({ id }: { id: string }) {
                 <ul
                     className="slider__track"
                     style={{ transform: `translateX(-${slider.index * 100}%)` }}
-                    // Під час автопрокрутки скрінрідер не озвучує зміну слайдів, щоб не набридати.
+                    // Під час автопрокручування скрінрідер не озвучує зміну слайдів.
                     aria-live={slider.isAutoplaying ? 'off' : 'polite'}
                 >
                     {HERO_SLIDES.map((slide, slideIndex) => (

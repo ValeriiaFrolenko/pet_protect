@@ -4,7 +4,7 @@ import { LoadingState } from '../../components/LoadingState';
 import { SHELTER } from '../../app/shelter';
 import { toOpenStreetMapHref } from '../../lib/contacts';
 
-// Leaflet важкий, тому завантажується окремим чанком лише при відкритті сторінки «Контакти».
+// Leaflet має значний розмір, тому завантажується окремим чанком лише на сторінці контактів.
 const LocationMap = lazy(() =>
     import('../../components/map/LocationMap').then((module) => ({ default: module.LocationMap })),
 );
@@ -24,8 +24,8 @@ function MapUnavailable() {
 }
 
 /**
- * Карта притулку з обробкою помилки: якщо Leaflet не завантажився, показує посилання на
- * OpenStreetMap, а сторінка не ламається.
+ * Карта притулку з обробкою помилки завантаження: замість карти показується посилання на
+ * OpenStreetMap, а решта сторінки залишається доступною.
  */
 export function ShelterMap() {
     return (

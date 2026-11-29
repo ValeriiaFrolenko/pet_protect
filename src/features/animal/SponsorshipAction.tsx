@@ -4,9 +4,8 @@ import { ActiveSponsorship } from './ActiveSponsorship';
 import { SponsorshipForm } from './SponsorshipForm';
 
 /**
- * Блок спонсорства на сторінці тварини. Обирає, що показати:
- * активне спонсорство (з можливістю скасувати), форму нового внеску
- * або нічого (для вже прилаштованої тварини).
+ * Блок спонсорства на сторінці тварини: активне спонсорство з можливістю скасування або форма
+ * нового внеску. Для прилаштованої тварини без активного спонсорства не відображається.
  */
 export function SponsorshipAction({ animal }: { animal: Animal }) {
     const { data: sponsorships, isPending, isError, error } = useMySponsorships();

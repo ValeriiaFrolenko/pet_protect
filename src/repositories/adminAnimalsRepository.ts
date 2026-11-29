@@ -6,7 +6,7 @@ import type { AdminAnimal } from '../types/animal';
 const COLUMNS =
     'id, name, species, breed, age_months, sex, description, photo_url, status, created_at, archived_at';
 
-/** Усі тварини з описом, найновіші першими. */
+/** Повертає всі тварини, зокрема архівовані, з описами. Найновіші записи йдуть першими. */
 export async function fetchAdminAnimals(): Promise<AdminAnimal[]> {
     const { data, error } = await supabase
         .from('animals')
@@ -20,7 +20,7 @@ export async function fetchAdminAnimals(): Promise<AdminAnimal[]> {
     return data as AdminAnimal[];
 }
 
-/** Додає тварину. */
+/** Створює запис тварини. */
 export async function createAnimal(input: AnimalInput): Promise<AdminAnimal> {
     const { data, error } = await supabase.from('animals').insert(input).select(COLUMNS).single();
 
@@ -47,7 +47,10 @@ export async function updateAnimal(id: number, input: AnimalInput): Promise<Admi
     return data as AdminAnimal;
 }
 
-/** The database replaces the timestamp with its own time and cancels active sponsorships. */
+/**
+ * Архівує або відновлює тварину. Під час архівування база встановлює власний час і скасовує
+ * активні спонсорства.
+ */
 export async function setAnimalArchived(id: number, isArchived: boolean): Promise<AdminAnimal> {
     const { data, error } = await supabase
         .from('animals')

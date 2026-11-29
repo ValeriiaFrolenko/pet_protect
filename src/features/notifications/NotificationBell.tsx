@@ -10,8 +10,8 @@ import { formatDateTime } from '../../lib/format';
 import { describeNotification, sortByNewestFirst } from './notificationText';
 
 /**
- * Дзвіночок сповіщень про рішення за заявками: лічильник непрочитаних, випадна панель, «Mark
- * all read». Закривається кліком поза панеллю.
+ * Сповіщення про рішення щодо заявок: лічильник непрочитаних, випадна панель і дія «Mark all
+ * read». Панель закривається клавішею Escape або кліком поза нею.
  */
 export function NotificationBell() {
     const { notifications, unreadCount, isPending, isError } = useNotifications();

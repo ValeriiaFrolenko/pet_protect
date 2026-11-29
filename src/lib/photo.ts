@@ -10,7 +10,7 @@ const EXTENSIONS: Readonly<Record<string, string>> = {
     'image/webp': 'webp',
 };
 
-/** Значення атрибута `accept` для поля вибору файлу. */
+/** Значення атрибута `accept` поля вибору файлу. */
 export const PHOTO_ACCEPT = Object.keys(EXTENSIONS).join(',');
 
 /** Перевіряє тип (JPEG, PNG, WebP) і розмір файлу. Повертає текст помилки або `null`. */
@@ -27,10 +27,10 @@ export function validatePhotoFile(file: Pick<File, 'type' | 'size'>): string | n
 }
 
 /**
- * Перевіряє фото у формі. Обраний файл перевіряється завжди. Якщо файл не обрано,
- * а фото обов'язкове, у запису вже має бути збережене фото.
+ * Перевіряє фото у формі. Вибраний файл перевіряється завжди. Якщо файл не вибрано, а фото
+ * обов'язкове, запис повинен уже мати збережене фото.
  *
- * @returns Текст помилки або `null`, якщо все гаразд.
+ * @returns Текст помилки або `null`.
  */
 export function validatePhoto(
     file: Pick<File, 'type' | 'size'> | null,
@@ -45,8 +45,8 @@ export function validatePhoto(
 }
 
 /**
- * Будує унікальний шлях файлу у сховищі: `папка/uuid.розширення`. Унікальність виключає
- * перезапис чужих фото.
+ * Будує унікальний шлях у сховищі у форматі `папка/uuid.розширення`, щоб нові файли не
+ * перезаписували наявні.
  */
 export function buildPhotoPath(
     folder: PhotoFolder,

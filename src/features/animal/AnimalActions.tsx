@@ -5,8 +5,8 @@ import { AdoptionAction } from './AdoptionAction';
 import { SponsorshipAction } from './SponsorshipAction';
 
 /**
- * Блок дій з твариною: для гостя — запрошення увійти, для користувача — усиновлення і
- * спонсорство.
+ * Дії на сторінці тварини: гостю пропонує увійти, авторизованому користувачу показує усиновлення
+ * та спонсорство.
  */
 export function AnimalActions({ animal }: { animal: Animal }) {
     const { user, isLoading } = useAuth();

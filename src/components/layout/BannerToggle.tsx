@@ -4,7 +4,10 @@ interface BannerToggleProps {
     onToggle: () => void;
 }
 
-/** Кнопка «сховати / показати банер». Вільне місце віддається контенту, особливо на телефонах. */
+/**
+ * Кнопка приховування та показу банера. Звільнене місце віддається вмісту сторінки, що особливо
+ * важливо на телефонах.
+ */
 export function BannerToggle({ bannerId, isHidden, onToggle }: BannerToggleProps) {
     const label = isHidden ? 'Show banner' : 'Hide banner';
 

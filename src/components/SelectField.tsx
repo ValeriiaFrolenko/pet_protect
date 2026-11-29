@@ -1,4 +1,4 @@
-/** Варіант випадного списку або групи чипів: значення для коду і підпис для людини. */
+/** Варіант вибору у списку або групі чипів: значення для коду та підпис для користувача. */
 export interface SelectOption<T extends string> {
     value: T;
     label: string;
@@ -12,8 +12,8 @@ interface SelectFieldProps<T extends string> {
 }
 
 /**
- * Типізоване поле `<select>` з підписом. Узагальнений тип `T` гарантує, що `onChange`
- * отримує саме одне зі значень `options`, а не довільний рядок.
+ * Типізоване поле `<select>` з підписом. Узагальнений тип `T` гарантує, що `onChange` отримує одне
+ * зі значень `options`, а не довільний рядок.
  */
 export function SelectField<T extends string>({
     label,

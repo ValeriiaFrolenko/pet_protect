@@ -3,8 +3,8 @@ import iconRetinaUrl from 'leaflet/dist/images/marker-icon-2x.png';
 import iconUrl from 'leaflet/dist/images/marker-icon.png';
 import shadowUrl from 'leaflet/dist/images/marker-shadow.png';
 
-// Leaflet шукає стандартні іконки за шляхами під час виконання, і після збірки
-// ці шляхи ламаються. Явно заданий значок із URL-адресами зібраних картинок це обходить.
+// Leaflet визначає шляхи до стандартних іконок під час виконання, і після збирання вони стають
+// недійсними. Тому іконка задається явно з URL зібраних зображень.
 export const markerIcon = icon({
     iconUrl,
     iconRetinaUrl,

@@ -9,7 +9,7 @@ import { pickFeaturedAnimals } from './homeSelectors';
 
 const FEATURED_COUNT = 4;
 
-/** Блок «Find your friend» на головній: кілька найновіших доступних тварин. */
+/** Блок «Find your friend» на головній: найновіші доступні тварини. */
 export function FeaturedAnimals() {
     const { data, isPending, isError, error, refetch } = useAnimals();
     const featured = useMemo(() => pickFeaturedAnimals(data ?? [], FEATURED_COUNT), [data]);

@@ -4,7 +4,7 @@ import { useCreateAdoptionRequest } from '../../hooks/useAdoption';
 import type { Animal } from '../../types/animal';
 import { describeAdoptionError } from './errorMessages';
 
-/** Кнопка «Adopt» і модальна форма заявки з необов'язковим повідомленням до притулку. */
+/** Кнопка «Adopt» і модальна форма заявки з необов'язковим повідомленням для притулку. */
 export function AdoptionRequestForm({ animal }: { animal: Animal }) {
     const messageId = useId();
     const [isOpen, setIsOpen] = useState(false);

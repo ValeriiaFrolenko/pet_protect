@@ -16,7 +16,7 @@
   margin-block: v.$space-md;
 }
 
-// The table scrolls inside its own block, so the page never gets a horizontal scrollbar.
+// Таблиця прокручується у власному блоці, тому сторінка не отримує горизонтального прокручування.
 .admin__table-wrap {
   overflow-x: auto;
   background: v.$color-surface;

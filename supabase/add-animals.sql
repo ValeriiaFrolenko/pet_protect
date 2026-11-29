@@ -1,4 +1,4 @@
--- Adds more animals to an already seeded database. Safe to run more than once.
+-- Додає тварин до вже заповненої бази. Скрипт можна безпечно запускати повторно.
 insert into public.animals (name, species, breed, age_months, sex, description, photo_url, status)
 select v.name, v.species, v.breed, v.age_months, v.sex, v.description, v.photo_url, v.status
 from (values

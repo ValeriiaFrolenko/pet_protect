@@ -1,4 +1,4 @@
-/** Спонсорство тварини. `active = false` — скасоване. */
+/** Спонсорство тварини. `active = false` означає, що його скасовано. */
 export interface Sponsorship {
     id: number;
     animal_id: number;

@@ -9,8 +9,8 @@ interface ChipGroupProps<T extends string> {
 }
 
 /**
- * Фільтр з одним варіантом вибору у вигляді «чипів». Побудований на нативних radio-кнопках,
- * тому стрілки клавіатури, фокус і скрінрідери працюють без додаткового коду.
+ * Фільтр з одиночним вибором у вигляді «чипів». Побудований на нативних radio-кнопках, тому
+ * керування з клавіатури та підтримку скрінрідерів забезпечує браузер.
  */
 export function ChipGroup<T extends string>({ label, value, options, onChange }: ChipGroupProps<T>) {
     const name = useId();

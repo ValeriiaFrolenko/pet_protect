@@ -7,10 +7,9 @@ import { lazyNamed } from './lib/lazyNamed';
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
-// Головна, 404 і «охоронці» маршрутів (RequireAuth, AdminRoute) крихітні й потрібні одразу,
-// тому підключені статично: так не виникає ланцюжка з кількох послідовних завантажень чанків.
-// Решта сторінок завантажується за потреби, тож початковий бандл не містить ні каталогу,
-// ні адмінки (форми, таблиці).
+// Головна сторінка, 404 і захисні компоненти маршрутів (RequireAuth, AdminRoute) невеликі та
+// потрібні одразу, тому імпортуються статично: це запобігає послідовному завантаженню кількох
+// чанків. Решта сторінок завантажується на вимогу і не потрапляє в початковий бандл.
 const CatalogPage = lazyNamed(() => import('./pages/CatalogPage'), 'CatalogPage');
 const AnimalPage = lazyNamed(() => import('./pages/AnimalPage'), 'AnimalPage');
 const EventsPage = lazyNamed(() => import('./pages/EventsPage'), 'EventsPage');
@@ -21,7 +20,7 @@ const MyRequestsPage = lazyNamed(
     'MyRequestsPage',
 );
 
-// Сторінки адмінки потрібні лише адміністраторам, тому кожна — окремий чанк.
+// Сторінки адмін-панелі потрібні лише адміністраторам, тому кожна виноситься в окремий чанк.
 const AdminAnimalsPage = lazyNamed(
     () => import('./pages/admin/AdminAnimalsPage'),
     'AdminAnimalsPage',
@@ -36,8 +35,8 @@ const AdminRequestsPage = lazyNamed(
 );
 
 /**
- * Схема маршрутів застосунку. Усі сторінки рендеряться всередині `Layout`
- * (шапка, меню, хлібні крихти), а `Suspense` для lazy-сторінок розташований у ньому.
+ * Маршрути застосунку. Усі сторінки рендеряться всередині `Layout` (шапка, меню, хлібні крихти),
+ * там само розташований `Suspense` для відкладено завантажених сторінок.
  */
 function App() {
     return (

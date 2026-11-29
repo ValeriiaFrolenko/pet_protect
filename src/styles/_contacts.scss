@@ -38,6 +38,6 @@
   max-height: 60dvh;
   border: 1px solid v.$color-border;
   border-radius: v.$radius-lg;
-  // Keeps Leaflet's internal z-indexes below the header dropdown menu.
+  // Утримує внутрішні z-index карти Leaflet під випадним меню шапки.
   isolation: isolate;
 }

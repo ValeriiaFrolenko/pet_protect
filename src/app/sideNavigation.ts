@@ -1,7 +1,7 @@
 import type { NavItem } from './navigation';
 
-// Ліве меню — навігатор по каталогу: у ньому лише комбінації фільтрів.
-// Розділи сайту (Home, Events, Gallery, Contacts) лежать у головному меню.
+// Бічне меню є навігатором каталогу і містить лише комбінації фільтрів. Розділи сайту (Home,
+// Events, Gallery, Contacts) розміщені в головному меню.
 const SPECIES: readonly { label: string; value: string }[] = [
     { label: 'Dogs', value: 'dog' },
     { label: 'Cats', value: 'cat' },
@@ -19,7 +19,7 @@ function statusGroup(label: string, status: string): NavItem {
     };
 }
 
-/** Ліве багаторівневе меню (3 рівні): «All animals» → статус → вид тварини. */
+/** Бічне меню на три рівні: «All animals», статус, вид тварини. */
 export const SIDE_NAV: readonly NavItem[] = [
     {
         label: 'All animals',

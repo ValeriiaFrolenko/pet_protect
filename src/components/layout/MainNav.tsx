@@ -7,10 +7,9 @@ import { MainNavEntry } from './MainNavEntry';
 import { SideNavItem } from './SideNavItem';
 
 /**
- * Головне горизонтальне меню сайту з підменю. На вузьких екранах згортається в кнопку «Menu»;
- * у відкритій панелі підменю й дерево каталогу (те саме, що ліва колонка `SideNav` на десктопі)
- * згорнуті за замовчуванням і розкриваються по тапу, тому панель коротка.
- * Пункт «Admin» додається лише для адміністраторів.
+ * Головне меню сайту з підменю. На вузьких екранах згортається в кнопку «Menu». У мобільній панелі
+ * підменю та дерево каталогу (те саме, що в `SideNav` на широких екранах) за замовчуванням
+ * згорнуті. Пункт «Admin» додається лише для адміністраторів.
  */
 export function MainNav() {
     const listId = useId();
@@ -40,7 +39,7 @@ export function MainNav() {
                 aria-controls={listId}
                 onClick={() => setIsOpen((open) => !open)}
             >
-                {/* «Гамбургер», а коли меню відкрите — хрестик. Іконка декоративна. */}
+                {/* Декоративна іконка: «гамбургер» для закритого меню, хрестик для відкритого. */}
                 <svg className="main-nav__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                     <path d={isOpen ? 'M3 3L13 13M13 3L3 13' : 'M2 4H14M2 8H14M2 12H14'} />
                 </svg>
@@ -54,9 +53,9 @@ export function MainNav() {
                 {items.map((item) => (
                     <MainNavEntry key={item.to} item={item} />
                 ))}
-                {/* Лише в мобільній панелі (на десктопі це ліва колонка). */}
+                {/* Лише в мобільній панелі. На широких екранах цю роль виконує бічна колонка. */}
                 <li className="main-nav__catalog">
-                    {/* Нативний <details>: за замовчуванням згорнутий, без власного стану в React. */}
+                    {/* Нативний <details> згорнутий за замовчуванням і не потребує стану в React. */}
                     <details>
                         <summary className="main-nav__catalog-title">Catalog</summary>
                         <ul className="side-nav__list">

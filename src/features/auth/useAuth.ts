@@ -2,8 +2,8 @@ import { useContext } from 'react';
 import { AuthContext } from './AuthContext';
 
 /**
- * Повертає поточного користувача і стан завантаження сесії. Кидає помилку поза `AuthProvider`,
- * щоб неправильне використання помічали одразу.
+ * Повертає поточного користувача та стан завантаження сесії. Поза `AuthProvider` генерує помилку,
+ * щоб неправильне використання виявлялося одразу.
  */
 export function useAuth() {
     const context = useContext(AuthContext);

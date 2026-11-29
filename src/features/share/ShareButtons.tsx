@@ -10,8 +10,8 @@ const COPY_MESSAGES: Readonly<Record<CopyState, string>> = {
 };
 
 /**
- * Кнопки шарингу у Facebook, Telegram, X та «Copy link». Результат копіювання озвучується
- * через `role="status"`.
+ * Кнопки поширення у Facebook, Telegram, X та копіювання посилання. Результат копіювання
+ * оголошується через `role="status"`.
  */
 export function ShareButtons({ url, title }: ShareContent) {
     const [copyState, setCopyState] = useState<CopyState>('idle');
@@ -21,7 +21,8 @@ export function ShareButtons({ url, title }: ShareContent) {
             await navigator.clipboard.writeText(url);
             setCopyState('copied');
         } catch {
-            // Clipboard API недоступний на незахищених (не HTTPS) адресах і може бути заборонений браузером.
+            // Clipboard API недоступний поза захищеним контекстом (HTTPS або localhost) і може
+            // бути заборонений браузером.
             setCopyState('failed');
         }
     };

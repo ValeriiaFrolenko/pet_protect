@@ -5,7 +5,7 @@ import type { ShelterEvent } from '../types/event';
 
 const COLUMNS = 'id, title, description, starts_at, location, lat, lng, cover_url, created_at';
 
-/** Додає подію. */
+/** Створює подію. */
 export async function createEvent(input: EventInput): Promise<ShelterEvent> {
     const { data, error } = await supabase.from('events').insert(input).select(COLUMNS).single();
 

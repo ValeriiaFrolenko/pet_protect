@@ -12,7 +12,7 @@ interface DecorationProps {
     className?: string;
 }
 
-/** Декоративна SVG-фігура. Приховується від скрінрідерів (`aria-hidden`). */
+/** Декоративна SVG-фігура, прихована від скрінрідерів (`aria-hidden`). */
 export function Decoration({ shape, className = '' }: DecorationProps) {
     return (
         <svg

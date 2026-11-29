@@ -1,15 +1,18 @@
 import type { AnimalInput } from '../../types/admin';
 import type { Animal, AnimalStatus, Sex, Species } from '../../types/animal';
 
+/** Максимальна довжина імені тварини. Збігається з обмеженням у базі. */
 export const NAME_MAX_LENGTH = 60;
+/** Максимальна довжина назви породи. Збігається з обмеженням у базі. */
 export const BREED_MAX_LENGTH = 60;
+/** Максимальна довжина опису тварини. Збігається з обмеженням у базі. */
 export const DESCRIPTION_MAX_LENGTH = 2000;
 
 const AGE_PATTERN = /^\d{1,3}$/;
 
 /**
- * Значення полів форми тварини. Усе зберігається рядками, як у HTML-полях; у числа вік
- * перетворює `toAnimalInput`.
+ * Значення полів форми тварини. Зберігаються рядками, як у HTML-полях; вік перетворюється на число
+ * у `toAnimalInput`.
  */
 export interface AnimalFormValues {
     name: string;
@@ -21,8 +24,9 @@ export interface AnimalFormValues {
     description: string;
 }
 
+/** Поля форми тварини, що мають перевірку. */
 export type AnimalFormField = 'name' | 'breed' | 'ageMonths' | 'description';
-/** Помилки за назвою поля. Немає ключа — поле коректне. */
+/** Помилки за назвами полів. Відсутній ключ означає, що поле заповнене коректно. */
 export type AnimalFormErrors = Partial<Record<AnimalFormField, string>>;
 
 /** Початкові значення форми нової тварини. */
@@ -36,7 +40,7 @@ export const EMPTY_ANIMAL_FORM: AnimalFormValues = {
     description: '',
 };
 
-/** Перетворює тварину з бази на значення полів форми. */
+/** Перетворює запис тварини на значення полів форми. */
 export function animalToFormValues(animal: Animal): AnimalFormValues {
     return {
         name: animal.name,
@@ -50,8 +54,7 @@ export function animalToFormValues(animal: Animal): AnimalFormValues {
 }
 
 /**
- * Перевіряє форму. Повертає помилки за полями; порожній об'єкт означає, що форму можна
- * зберігати.
+ * Перевіряє форму та повертає помилки за полями. Порожній об'єкт означає, що дані можна зберігати.
  */
 export function validateAnimalForm(values: AnimalFormValues): AnimalFormErrors {
     const errors: AnimalFormErrors = {};
@@ -80,8 +83,8 @@ export function validateAnimalForm(values: AnimalFormValues): AnimalFormErrors {
 }
 
 /**
- * Перетворює значення форми на дані для запису в базу (обрізає пробіли, порожнє → `null`, вік
- * → число). Викликати лише після успішної валідації.
+ * Перетворює значення форми на дані для бази: обрізає пробіли, порожні необов'язкові поля замінює
+ * на `null`, вік перетворює на число. Викликати лише після успішної перевірки.
  */
 export function toAnimalInput(values: AnimalFormValues, photoUrl: string): AnimalInput {
     const breed = values.breed.trim();

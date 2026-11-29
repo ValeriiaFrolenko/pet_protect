@@ -1,16 +1,16 @@
 import { getPageItems } from '../lib/pagination';
 
 interface PaginationProps {
-    /** Поточна сторінка, від 1. */
+    /** Номер поточної сторінки, починаючи з 1. */
     page: number;
     totalPages: number;
     onChange: (page: number) => void;
 }
 
 /**
- * Навігація по сторінках: «Prev», номери з пропусками («…») і «Next».
- * Для однієї сторінки нічого не показує. Для скрінрідерів кожен номер має підпис
- * «Page N», а поточна сторінка позначена `aria-current="page"`.
+ * Посторінкова навігація: «Prev», номери з пропусками («…») та «Next». Якщо сторінка одна,
+ * компонент не відображається. Кожен номер має підпис «Page N» для скрінрідерів, поточна сторінка
+ * позначена `aria-current="page"`.
  */
 export function Pagination({ page, totalPages, onChange }: PaginationProps) {
     if (totalPages <= 1) {

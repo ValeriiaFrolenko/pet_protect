@@ -6,12 +6,11 @@ import { useDismiss } from '../../hooks/useDismiss';
 import { signOut } from './authRepository';
 
 /**
- * Меню користувача: аватар (на широких екранах ще й ім'я) відкриває панель з даними акаунта,
- * посиланням «My requests» і кнопкою «Sign out». Так у шапці один компактний елемент
- * замість рядка кнопок, який на вузьких екранах доводилося переносити.
+ * Меню акаунта: аватар (на широких екранах також ім'я) відкриває панель із даними користувача,
+ * посиланням «My requests» і кнопкою «Sign out».
  *
- * Це патерн «disclosure» (кнопка з `aria-expanded`), а не `role="menu"`: він не вимагає
- * окремої навігації стрілками, і все працює звичайним Tab.
+ * Реалізоване за шаблоном disclosure (кнопка з `aria-expanded`), а не `role="menu"`: окрема
+ * навігація стрілками не потрібна, елементи доступні клавішею Tab.
  */
 export function AccountMenu({ user }: { user: User }) {
     const panelId = useId();
@@ -51,12 +50,13 @@ export function AccountMenu({ user }: { user: User }) {
                         referrerPolicy="no-referrer"
                     />
                 ) : (
-                    // Без аватарки показуємо першу літеру імені.
+                    // Якщо аватара немає, показується перша літера імені.
                     <span className="account-menu__avatar account-menu__avatar--initial" aria-hidden="true">
                         {name.trim().charAt(0).toUpperCase()}
                     </span>
                 )}
-                {/* На телефонах ім'я візуально приховане, але лишається назвою кнопки для скрінрідера. */}
+                {/* На вузьких екранах ім'я приховане візуально, але залишається доступною назвою
+                   кнопки. */}
                 <span className="account-menu__name">{name}</span>
                 <span className="account-menu__caret" aria-hidden="true">
                     ▾

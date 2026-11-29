@@ -8,8 +8,8 @@ if (!supabaseUrl || !supabaseKey) {
 }
 
 /**
- * Клієнт Supabase. Без змінних середовища застосунок одразу падає з зрозумілою помилкою, а не
- * «мовчки» не працює.
+ * Клієнт Supabase. Якщо змінні середовища не задані, застосунок одразу завершується зі зрозумілою
+ * помилкою.
  */
 export const supabase = createClient(supabaseUrl, supabaseKey, {
     db: { retry: false },

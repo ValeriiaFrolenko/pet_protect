@@ -6,7 +6,7 @@ export { PAGE_SIZE };
 /** Спосіб сортування каталогу. */
 export type SortKey = 'newest' | 'name' | 'age_asc' | 'age_desc';
 
-/** Усі параметри каталогу. Вони зберігаються в URL, тому каталог можна відкрити за посиланням. */
+/** Параметри каталогу. Зберігаються в URL, тому стан каталогу можна передати посиланням. */
 export interface CatalogParams {
     search: string;
     species: Species | 'all';
@@ -15,24 +15,27 @@ export interface CatalogParams {
     page: number;
 }
 
-/** Параметри, від яких залежить склад і порядок списку (без номера сторінки). */
+/** Параметри, що визначають склад і порядок списку, без номера сторінки. */
 export type CatalogFilters = Omit<CatalogParams, 'page'>;
 
-/** Одна сторінка каталогу: тварини сторінки, загальна кількість, число сторінок. */
+/** Сторінка каталогу: її тварини, загальна кількість записів і кількість сторінок. */
 export type CatalogPage = Paged<AnimalListItem>;
 
-/** Чи застосовано хоч один фільтр. Сортування і пагінація фільтрами не вважаються. */
+/** Перевіряє, чи застосовано хоча б один фільтр. Сортування та номер сторінки не враховуються. */
 export function hasActiveFilters(params: CatalogParams): boolean {
     return params.search.trim() !== '' || params.species !== 'all' || params.status !== 'all';
 }
 
 /**
- * Один екземпляр колатора на весь модуль: `localeCompare` щоразу створює новий,
- * а при сортуванні це тисячі викликів.
+ * Спільний екземпляр для всього модуля: повторне використання колатора ефективніше під час
+ * сортування, ніж виклики localeCompare з локаллю.
  */
 const nameCollator = new Intl.Collator('uk');
 
-/** Порівняння за віком. Тварини з невідомим віком завжди в кінці, в обох напрямках. */
+/**
+ * Порівнює тварин за віком. Записи з невідомим віком розміщуються наприкінці за будь-якого
+ * напрямку.
+ */
 function compareAge(a: AnimalListItem, b: AnimalListItem, direction: 1 | -1): number {
     if (a.age_months === null && b.age_months === null) return 0;
     if (a.age_months === null) return 1;
@@ -48,11 +51,9 @@ const comparators: Record<SortKey, (a: AnimalListItem, b: AnimalListItem) => num
 };
 
 /**
- * Фільтрує і сортує тварин. Це «дорога» частина запиту: вона не залежить від номера
- * сторінки, тому викликайте її окремо (через `useMemo`), щоб перехід між сторінками
- * не перераховував увесь список.
- *
- * Вхідний масив не змінюється.
+ * Фільтрує та сортує тварин, не змінюючи вхідний масив. Результат не залежить від номера сторінки,
+ * тому функцію варто викликати окремо через `useMemo`, щоб не повторювати обчислення під час
+ * переходу між сторінками.
  */
 export function filterAndSortAnimals(
     animals: readonly AnimalListItem[],
@@ -60,7 +61,7 @@ export function filterAndSortAnimals(
 ): AnimalListItem[] {
     const query = search.trim().toLowerCase();
 
-    // Один прохід замість трьох ланцюжкових filter: менше проміжних масивів.
+    // Один прохід замість трьох послідовних filter не створює проміжних масивів.
     return animals
         .filter(
             (animal) =>
@@ -73,7 +74,7 @@ export function filterAndSortAnimals(
         .sort(comparators[sort]);
 }
 
-/** Зручна обгортка: фільтрація, сортування і вибір сторінки за один виклик. */
+/** Виконує фільтрацію, сортування та вибір сторінки за один виклик. */
 export function buildCatalogPage(
     animals: readonly AnimalListItem[],
     params: CatalogParams,

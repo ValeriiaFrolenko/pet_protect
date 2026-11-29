@@ -5,15 +5,14 @@ import type { AdminAdoptionRequest, DecideRequestInput } from '../../types/admin
 
 interface RequestsTableProps {
     requests: readonly AdminAdoptionRequest[];
-    /** `id` заявки, рішення по якій зараз надсилається. */
+    /** `id` заявки, рішення щодо якої зараз надсилається. */
     decidingId: number | null;
     onDecide: (input: DecideRequestInput) => void;
 }
 
 /**
- * Таблиця заявок на усиновлення в адмінці. Для заявок у статусі `pending` показує
- * кнопки «Approve» і «Reject». Відхилення просить підтвердження, бо після нього
- * тварина знову стає доступною для інших.
+ * Таблиця заявок на усиновлення. Для заявок у статусі `pending` показує кнопки «Approve» і
+ * «Reject». Відхилення потребує підтвердження, оскільки тварина знову стає доступною.
  */
 export function RequestsTable({ requests, decidingId, onDecide }: RequestsTableProps) {
     return (

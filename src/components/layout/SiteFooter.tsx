@@ -3,7 +3,7 @@ import { MAIN_NAV } from '../../app/navigation';
 import { SHELTER } from '../../app/shelter';
 import { toMailHref, toTelHref } from '../../lib/contacts';
 
-/** Підвал: контакти, години роботи, посилання на розділи. */
+/** Підвал сайту: контакти, години роботи та посилання на розділи. */
 export function SiteFooter() {
     return (
         <footer className="footer">

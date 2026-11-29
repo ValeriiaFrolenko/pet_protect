@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { signInWithGoogle } from './authRepository';
 
-/** Кнопка входу через Google. Помилку входу показує під кнопкою. */
+/** Кнопка входу через Google. Помилка входу відображається під кнопкою. */
 export function SignInButton({ className = 'button' }: { className?: string }) {
     const signIn = useMutation({ mutationFn: signInWithGoogle });
 

@@ -12,8 +12,8 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { paginate } from '../lib/paginate';
 
 /**
- * Каталог тварин: пошук, фільтри, сортування, клієнтська пагінація по 10. Параметри живуть в
- * URL.
+ * Каталог тварин: пошук, фільтри, сортування та клієнтська пагінація по 10 записів. Параметри
+ * зберігаються в URL.
  */
 export function CatalogPage() {
     useDocumentTitle('Animals');
@@ -24,8 +24,8 @@ export function CatalogPage() {
 
     const { search, species, status, sort, page } = params;
 
-    // Дві окремі стадії: фільтрація з сортуванням не залежить від номера сторінки,
-    // тому перехід на іншу сторінку лише нарізає готовий список.
+    // Фільтрація із сортуванням відокремлені від пагінації: під час зміни сторінки лише
+    // вибирається інший фрагмент готового списку.
     const filtered = useMemo(
         () => (data ? filterAndSortAnimals(data, { search, species, status, sort }) : null),
         [data, search, species, status, sort],

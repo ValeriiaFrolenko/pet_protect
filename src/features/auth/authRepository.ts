@@ -1,11 +1,11 @@
 import { supabase } from '../../lib/supabase';
 import { AppError } from '../../lib/errors';
 
-/** Запускає вхід через Google (OAuth) і повертає користувача на ту саму сторінку. */
+/** Запускає вхід через Google (OAuth). */
 export async function signInWithGoogle(): Promise<void> {
     const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
-        // Повертаємо користувача на сторінку, з якої він почав вхід, а не на головну.
+        // Після входу користувач повертається на сторінку, з якої почав авторизацію.
         options: { redirectTo: `${window.location.origin}${window.location.pathname}` },
     });
 

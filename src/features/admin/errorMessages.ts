@@ -24,7 +24,7 @@ function pickMessage(messages: Messages, error: unknown): string {
     return messages[kind];
 }
 
-// Raised by the animals_guard_update database trigger.
+// Код помилки, яку генерує тригер бази animals_guard_update.
 const PENDING_REQUEST_CODE = 'PP001';
 
 function hasCode(error: unknown, code: string): boolean {
@@ -33,7 +33,7 @@ function hasCode(error: unknown, code: string): boolean {
     return typeof cause === 'object' && cause !== null && 'code' in cause && cause.code === code;
 }
 
-/** Зрозуміле повідомлення про помилку збереження чи архівування в адмінці. */
+/** Повертає повідомлення про помилку збереження, архівування або видалення в адмін-панелі. */
 export function describeAdminError(error: unknown): string {
     if (hasCode(error, PENDING_REQUEST_CODE)) {
         return 'This animal has a pending adoption request. Approve or reject it first.';
@@ -42,7 +42,7 @@ export function describeAdminError(error: unknown): string {
     return pickMessage(SAVE_MESSAGES, error);
 }
 
-/** Зрозуміле повідомлення про помилку при ухваленні рішення за заявкою. */
+/** Повертає повідомлення про помилку ухвалення рішення щодо заявки. */
 export function describeDecisionError(error: unknown): string {
     return pickMessage(DECISION_MESSAGES, error);
 }

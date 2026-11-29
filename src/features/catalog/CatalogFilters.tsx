@@ -10,8 +10,8 @@ interface CatalogFiltersProps {
 }
 
 /**
- * Панель пошуку, сортування і фільтрів каталогу. Пошук має локальну чернетку з debounce, решта
- * змін застосовується одразу.
+ * Панель пошуку, сортування та фільтрів каталогу. Текст пошуку застосовується з затримкою
+ * (debounce), інші зміни одразу.
  */
 export function CatalogFilters({ params, onChange }: CatalogFiltersProps) {
     const [search, setSearch] = useDebouncedInput(params.search, (value) =>

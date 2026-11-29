@@ -7,9 +7,8 @@ import { SignInButton } from '../auth/SignInButton';
 import { useAuth } from '../auth/useAuth';
 
 /**
- * Охоронець адмінських маршрутів. Він лише вирішує, що показати в інтерфейсі.
- * Доступ до самих даних забезпечують політики Row Level Security у базі даних,
- * тому обійти цей компонент у браузері нічого не дасть.
+ * Захист адмінських маршрутів на рівні інтерфейсу. Доступ до даних обмежують політики Row Level
+ * Security у базі, тому обхід цього компонента в браузері не надає додаткових прав.
  */
 export function AdminRoute() {
     const { user, isLoading: isAuthLoading } = useAuth();

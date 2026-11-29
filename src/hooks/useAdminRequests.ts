@@ -5,10 +5,11 @@ import { animalsKeys } from './useAnimals';
 import type { AppError } from '../lib/errors';
 import type { AdminAdoptionRequest, DecideRequestInput } from '../types/admin';
 
-// Починається з ключа власних заявок користувача, тому рішення адміна оновлює обидва списки.
+// Ключ починається з префікса заявок користувача, тому рішення адміністратора інвалідує обидва
+// списки.
 export const adminRequestsKey = [...adoptionKeys.all, 'admin'] as const;
 
-/** Усі заявки на усиновлення (лише для адмінів: політика RLS). */
+/** Усі заявки на усиновлення. Доступ лише для адміністраторів забезпечує політика RLS. */
 export function useAdminRequests() {
     return useQuery<AdminAdoptionRequest[], AppError>({
         queryKey: adminRequestsKey,
@@ -16,10 +17,7 @@ export function useAdminRequests() {
     });
 }
 
-/**
- * Схвалює або відхиляє заявку. Після рішення оновлює заявки та тварин (змінюється їхній
- * статус).
- */
+/** Схвалює або відхиляє заявку, після чого оновлює списки заявок і тварин. */
 export function useDecideRequest() {
     const queryClient = useQueryClient();
 

@@ -10,8 +10,8 @@ import { AuthProvider } from './features/auth/AuthProvider';
 import { queryClient } from './lib/queryClient';
 import './styles/index.scss';
 
-// Порядок провайдерів важливий: AuthProvider користується router-ом і кешем запитів,
-// а весь застосунок — усіма трьома.
+// Порядок провайдерів важливий: AuthProvider використовує маршрутизатор і кеш запитів, а
+// застосунок залежить від усіх трьох.
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
         <QueryClientProvider client={queryClient}>

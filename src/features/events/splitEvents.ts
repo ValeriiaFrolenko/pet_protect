@@ -1,16 +1,18 @@
 import type { ShelterEvent } from '../../types/event';
 
-/** Події, розділені на майбутні та минулі. */
+/** Майбутні та минулі події. */
 export interface EventGroups {
     upcoming: ShelterEvent[];
     past: ShelterEvent[];
 }
 
 /**
- * Ділить події на майбутні й минулі. Майбутні йдуть від найближчої, минулі — від найсвіжішої.
+ * Розділяє події на майбутні та минулі. Майбутні відсортовані від найближчої, минулі від
+ * найновішої.
  *
  * @param events - Усі події.
- * @param now - «Зараз» передається параметром, щоб функція лишалась чистою і тестованою.
+ * @param now - Поточний момент. Передається параметром, щоб функція залишалася чистою та придатною
+ * до тестування.
  */
 export function splitEvents(events: readonly ShelterEvent[], now: Date): EventGroups {
     const time = (event: ShelterEvent) => new Date(event.starts_at).getTime();
