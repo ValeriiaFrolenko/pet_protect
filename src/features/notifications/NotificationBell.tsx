@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useDismiss } from '../../hooks/useDismiss';
 import {
     useMarkAllNotificationsRead,
     useMarkNotificationRead,
@@ -19,20 +20,7 @@ export function NotificationBell() {
     const [isOpen, setIsOpen] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
 
-    useEffect(() => {
-        if (!isOpen) {
-            return;
-        }
-
-        function handlePointerDown(event: PointerEvent) {
-            if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
-                setIsOpen(false);
-            }
-        }
-
-        document.addEventListener('pointerdown', handlePointerDown);
-        return () => document.removeEventListener('pointerdown', handlePointerDown);
-    }, [isOpen]);
+    useDismiss(containerRef, isOpen, () => setIsOpen(false));
 
     if (isPending || isError) {
         return null;

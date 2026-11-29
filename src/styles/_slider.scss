@@ -2,12 +2,25 @@
 
 // The header stays fixed, so the slider is kept low to leave room for the content.
 .slider {
+  // Number of visible photos. Used to calculate where the photo strip starts.
+  --slider-photo-count: 3;
+  --slider-height: 9rem;
+
   position: relative;
-  height: clamp(6.5rem, 15vh, 8rem);
+  // A fixed height (not vh): it depends on the caption content, not on the window size.
+  height: var(--slider-height);
+
+  @media (min-width: 48rem) {
+    --slider-height: 9.5rem;
+  }
 
   // Landscape phones: leave most of the screen to the content.
   @media (max-height: 32rem) {
-    height: 5.5rem;
+    --slider-height: 5.5rem;
+  }
+
+  @media (max-width: 75rem) {
+    --slider-photo-count: 2;
   }
 }
 
@@ -51,24 +64,64 @@
   }
 }
 
+// The caption is always a column: title, then the action button. On narrow screens the space
+// at the bottom is reserved for the control bar, so the bar never covers the button.
 .slider__caption {
   display: flex;
   flex: 1;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  align-items: center;
-  gap: 0.25rem v.$space-md;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: v.$space-sm;
   min-width: 0;
-  padding: v.$space-sm v.$space-md 0;
+  padding: 0.75rem v.$space-md 3.25rem;
+
+  // Wide screens: the control bar sits to the right of the caption (see .slider__bar),
+  // so the title and the button get the whole height.
+  @media (min-width: v.$breakpoint-desktop) and (min-height: 32.01rem) {
+    justify-content: center;
+    gap: 1.25rem;
+    padding: v.$space-sm 2rem;
+  }
+
+  // Short screens (landscape phones): only the title is left.
+  @media (max-height: 32rem) {
+    padding-bottom: 3rem;
+
+    .button {
+      display: none;
+    }
+  }
 }
 
 .slider__title {
   margin: 0;
   font-family: v.$font-display;
-  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  // The caption column is sized for the slider height, so the title must not shrink.
+  flex-shrink: 0;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: clamp(1.25rem, 3.5vw, 2.25rem);
   font-weight: 800;
   line-height: 1;
+  text-overflow: ellipsis;
   text-transform: uppercase;
+  white-space: nowrap;
+
+  @media (min-width: v.$breakpoint-desktop) and (min-height: 32.01rem) {
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+  }
+}
+
+.slider__caption .button {
+  flex-shrink: 0;
+  min-height: 2.25rem;
+  padding-block: 0.25rem;
+
+  @media (min-width: v.$breakpoint-desktop) and (min-height: 32.01rem) {
+    min-height: v.$tap-size;
+    padding-inline: 1.75rem;
+    font-size: 1.05rem;
+  }
 }
 
 .slider__photos {
@@ -105,14 +158,28 @@
   }
 }
 
+// The control bar never covers the photos. Narrow screens: bottom left, under the action button.
+// Wide screens: bottom of the free area, right before the photo strip.
 .slider__bar {
   position: absolute;
-  bottom: 0.25rem;
+  bottom: v.$space-sm;
   left: v.$space-sm;
   display: flex;
   align-items: center;
+  gap: 0.25rem;
+  padding-inline: 0.25rem;
   background: rgb(255 255 255 / 85%);
   border-radius: v.$radius-pill;
+
+  @media (min-width: v.$breakpoint-desktop) and (min-height: 32.01rem) {
+    // Each photo is 4:3 at full slider height; the gaps between photos are 0.25rem.
+    right: calc(
+      var(--slider-photo-count) * var(--slider-height) * 4 / 3 +
+      (var(--slider-photo-count) - 1) * 0.25rem + #{v.$space-md}
+    );
+    bottom: 0.75rem;
+    left: auto;
+  }
 }
 
 .slider__control {

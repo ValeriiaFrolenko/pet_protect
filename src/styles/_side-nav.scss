@@ -3,95 +3,60 @@
 $side-nav-width: 256px;
 $side-nav-indent: 16px;
 
+// Лише широкі екрани. На телефонах те саме дерево лежить усередині кнопки «Menu» (MainNav).
 .side-nav {
-  flex: 0 0 auto;
-  background: v.$color-surface;
-  border-bottom: 1px solid v.$color-border;
+  display: none;
 
   @media (min-width: v.$breakpoint-desktop) {
     display: flex;
     flex: 0 0 $side-nav-width;
     flex-direction: column;
     width: $side-nav-width;
+    background: v.$color-surface;
     border-right: 1px solid v.$color-border;
-    border-bottom: 0;
   }
 }
 
-.button.side-nav__open {
-  justify-content: space-between;
-  width: 100%;
-  padding-inline: v.$space-md;
-  border: 0;
-  border-radius: 0;
-
-  &::after {
-    content: '▾';
-  }
-
-  @media (min-width: v.$breakpoint-desktop) {
-    display: none;
-  }
-}
-
-// Only the panel scrolls, so the rest of the page stays in place.
+// Прокручується лише панель, решта сторінки стоїть на місці.
 .side-nav__panel {
-  display: none;
-  max-height: 40dvh;
+  flex: 1;
+  min-height: 0;
+  padding-bottom: v.$space-md;
   overflow-y: auto;
   overscroll-behavior: contain;
-
-  &--open {
-    display: block;
-  }
-
-  @media (min-width: v.$breakpoint-desktop) {
-    display: block;
-    flex: 1;
-    min-height: 0;
-    max-height: none;
-    padding-bottom: v.$space-md;
-  }
 }
 
-// Desktop only: folds the column into a narrow strip with a button that brings it back.
+// Згортає колонку у вузьку смужку з кнопкою, що повертає меню.
 .side-nav__collapse {
-  display: none;
+  flex: 0 0 auto;
+  align-self: flex-end;
+  min-width: v.$tap-size;
+  min-height: v.$tap-size;
+  padding-inline: v.$space-md;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: v.$color-muted;
+  cursor: pointer;
+  background: none;
+  border: 0;
 
-  @media (min-width: v.$breakpoint-desktop) {
-    display: block;
-    flex: 0 0 auto;
-    align-self: flex-end;
-    min-width: v.$tap-size;
-    min-height: v.$tap-size;
-    padding-inline: v.$space-md;
-    font: inherit;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: v.$color-muted;
-    cursor: pointer;
-    background: none;
-    border: 0;
-
-    &:hover {
-      color: v.$color-accent;
-    }
+  &:hover {
+    color: v.$color-accent;
   }
 }
 
 .side-nav--collapsed {
-  @media (min-width: v.$breakpoint-desktop) {
-    flex-basis: v.$tap-size;
-    width: v.$tap-size;
+  flex-basis: v.$tap-size;
+  width: v.$tap-size;
 
-    .side-nav__collapse {
-      padding: 0;
-      font-size: 1.25rem;
-    }
+  .side-nav__collapse {
+    padding: 0;
+    font-size: 1.25rem;
+  }
 
-    .side-nav__panel {
-      display: none;
-    }
+  .side-nav__panel {
+    display: none;
   }
 }
 

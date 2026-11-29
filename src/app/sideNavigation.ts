@@ -19,10 +19,10 @@ function statusGroup(label: string, status: string): NavItem {
     };
 }
 
-/** Ліве багаторівневе меню (3 рівні): «Find a pet» → статус → вид тварини. */
+/** Ліве багаторівневе меню (3 рівні): «All animals» → статус → вид тварини. */
 export const SIDE_NAV: readonly NavItem[] = [
     {
-        label: 'Find a pet',
+        label: 'All animals',
         to: '/animals',
         children: [
             statusGroup('Available', 'available'),

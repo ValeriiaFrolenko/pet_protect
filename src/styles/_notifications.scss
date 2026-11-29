@@ -2,6 +2,12 @@
 
 .notification-bell {
   position: relative;
+
+  // Вузькі екрани: панель прив'язується до правого краю блоку користувача, а не до дзвіночка,
+  // інакше вона виходила б за ліву межу екрана.
+  @media (max-width: 63.99rem) {
+    position: static;
+  }
 }
 
 .notification-bell__toggle {
