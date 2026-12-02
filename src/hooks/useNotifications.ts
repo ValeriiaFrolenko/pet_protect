@@ -7,6 +7,8 @@ import {
     markNotificationRead,
 } from '../repositories/notificationsRepository';
 import { useAuth } from '../features/auth/useAuth';
+import { adoptionKeys } from './useAdoption';
+import { animalsKeys } from './useAnimals';
 import type { AppError } from '../lib/errors';
 import type { AppNotification } from '../types/notification';
 
@@ -41,6 +43,8 @@ export function useNotifications() {
                 { event: 'INSERT', schema: 'public', table: 'notifications', filter: `user_id=eq.${userId}` },
                 () => {
                     void queryClient.invalidateQueries({ queryKey: notificationsKeys.mine(userId) });
+                    void queryClient.invalidateQueries({ queryKey: adoptionKeys.all });
+                    void queryClient.invalidateQueries({ queryKey: animalsKeys.all });
                 },
             )
             .subscribe();

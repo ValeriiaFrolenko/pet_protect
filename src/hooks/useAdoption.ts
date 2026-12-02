@@ -36,6 +36,7 @@ export function useMyAdoptionRequests() {
             return fetchMyAdoptionRequests(user.id);
         },
         enabled: Boolean(user),
+        staleTime: 0,
     });
 }
 

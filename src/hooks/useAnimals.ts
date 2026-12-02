@@ -17,6 +17,7 @@ export function useAnimals() {
     return useQuery<AnimalListItem[], AppError>({
         queryKey: animalsKeys.all,
         queryFn: fetchAnimals,
+        staleTime: 0,
     });
 }
 
@@ -25,5 +26,6 @@ export function useAnimal(id: number) {
     return useQuery<Animal, AppError>({
         queryKey: animalsKeys.detail(id),
         queryFn: () => fetchAnimalById(id),
+        staleTime: 0,
     });
 }
