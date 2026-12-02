@@ -3,6 +3,7 @@
 .events__list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  grid-auto-rows: 1fr;
   gap: v.$space-lg;
   margin: 0;
   padding: 0;
@@ -71,6 +72,9 @@
 }
 
 .event-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   padding: v.$space-md v.$space-lg;
 }
 
@@ -87,6 +91,6 @@
 }
 
 .event-card__meta {
-  margin: 0;
+  margin: auto 0 0;
   color: v.$color-muted;
 }
