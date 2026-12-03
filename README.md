@@ -41,7 +41,6 @@
 | --- | --- |
 | [docs/DATABASE.md](docs/DATABASE.md) | схема бази, RLS, тригери |
 | [docs/TANSTACK.md](docs/TANSTACK.md) | запити, кеш, інвалідація |
-| [docs/REACT.md](docs/REACT.md) | структура застосунку, стан, хуки |
 
 ## Технології
 
@@ -69,7 +68,7 @@
    `Copy-Item .env.example .env.local`).
 
    | Змінна | Значення |
-   | --- | --- |
+      | --- | --- |
    | `VITE_SUPABASE_URL` | адреса API проєкту Supabase |
    | `VITE_SUPABASE_PUBLISHABLE_KEY` | публічний (publishable) ключ проєкту |
 
@@ -165,22 +164,35 @@ npx supabase status      # URL і ключ для .env.local
 
 ```
 src/
-  app/            дані меню та слайдера, відомості про притулок
-  components/     спільні компоненти
-    layout/       шапка, слайдер, меню, хлібні крихти, каркас сторінки
-    map/          карта Leaflet
-  features/       функціональні модулі: account, admin, animal, auth, catalog, contacts,
-                  events, gallery, home, notifications, share
-  hooks/          спільні React-хуки, зокрема запити TanStack Query
-  lib/            допоміжна логіка, клієнти Supabase і кешу запитів
-  pages/          сторінки застосунку
-  repositories/   запити до Supabase
-  styles/         SCSS-модулі
-  test/           допоміжний код для тестів
-  types/          типи даних
-supabase/         міграції, тести бази, SQL-скрипти, конфігурація
-scripts/          службові скрипти
-public/           статичні файли та фото
+  main.tsx          точка входу
+  App.tsx           маршрути та підключення сторінок
+  app/              дані застосунку: меню, бічне меню, слайдер, відомості про притулок
+    layout/         шапка, слайдер, головне та бічне меню, хлібні крихти, футер, каркас сторінки
+  assets/           зображення, що імпортуються в код
+  components/       спільні компоненти: модальне вікно, пагінація, вибір, стани завантаження
+                    і помилки
+    map/            карта Leaflet
+  features/         функціональні модулі: account, admin, animal, auth, catalog, contacts,
+                    events, gallery, home, notifications, share
+  hooks/            хуки даних на TanStack Query (тварини, заявки, спонсорство, сповіщення,
+                    події, права адміністратора) та хуки інтерфейсу (слайдер, перетягування,
+                    дебаунс, закриття по кліку поза елементом тощо)
+  lib/              допоміжна логіка з тестами, клієнт Supabase, клієнт кешу запитів, помилки
+  pages/            сторінки застосунку
+    account/        мої заявки
+    admin/          сторінки адмін-панелі: тварини, події, заявки
+  repositories/     запити до Supabase
+  styles/           SCSS-модулі
+  test/             допоміжний код для тестів
+  types/            типи даних
+supabase/
+  migrations/       міграції схеми бази
+  tests/database/   тести pgTAP
+  config.toml       конфігурація Supabase CLI
+  *.sql             початкові дані та службові скрипти
+docs/               документація: база даних, TanStack Query
+scripts/            службові скрипти
+public/             статичні файли та фото
 ```
 
 ## Маршрути
