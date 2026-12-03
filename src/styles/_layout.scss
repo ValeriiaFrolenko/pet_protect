@@ -76,6 +76,12 @@
   padding: v.$space-lg v.$space-md v.$space-xl;
 }
 
+// While a page shows its loading indicator, the footer is hidden but keeps its space. Otherwise it
+// sits at the bottom of the viewport and jumps down (layout shift) when the content arrives.
+.layout__content:has(.state--loading) .footer {
+  visibility: hidden;
+}
+
 .page {
   width: 100%;
   max-width: v.$content-max-width;
