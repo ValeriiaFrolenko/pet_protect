@@ -28,6 +28,20 @@ export function Layout() {
         contentRef.current?.scrollTo({ top: 0 });
     }, [pathname]);
 
+    const pageLoading = (
+        <div className="page layout__page">
+            <LoadingState />
+        </div>
+    );
+    const pageCrash = (
+        <>
+            <div className="page layout__page">
+                <PageCrash />
+            </div>
+            <SiteFooter />
+        </>
+    );
+
     return (
         <div className="layout">
             <header className="layout__header">
@@ -47,18 +61,19 @@ export function Layout() {
                 <div className="layout__main">
                     <Breadcrumbs />
                     <main ref={contentRef} className="layout__content">
-                        <div className="page layout__page">
-                            {/* key={pathname}: перехід на іншу сторінку скидає стан помилки
-                               ErrorBoundary. */}
-                            <ErrorBoundary key={pathname} fallback={<PageCrash />}>
-                                {/* Під час завантаження чанка сторінки шапка й меню залишаються на
-                                   екрані. */}
-                                <Suspense fallback={<LoadingState />}>
+                        {/* key={pathname}: navigating to another page resets the ErrorBoundary
+                           error state. */}
+                        <ErrorBoundary key={pathname} fallback={pageCrash}>
+                            {/* The footer is inside Suspense on purpose: while a lazy page chunk
+                               loads, the footer is not rendered, so it does not jump down when
+                               the page content appears (layout shift). */}
+                            <Suspense fallback={pageLoading}>
+                                <div className="page layout__page">
                                     <Outlet />
-                                </Suspense>
-                            </ErrorBoundary>
-                        </div>
-                        <SiteFooter />
+                                </div>
+                                <SiteFooter />
+                            </Suspense>
+                        </ErrorBoundary>
                     </main>
                 </div>
             </div>
