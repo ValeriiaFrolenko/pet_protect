@@ -1,9 +1,9 @@
 import { useMemo, useRef } from 'react';
-import { CardSkeletonGrid } from '../components/CardSkeletonGrid';
 import { ErrorState } from '../components/ErrorState';
 import { Pagination } from '../components/Pagination';
 import { CatalogFilters } from '../features/catalog/CatalogFilters';
 import { CatalogGrid } from '../features/catalog/CatalogGrid';
+import { CatalogSkeleton } from '../features/catalog/CatalogSkeleton';
 import { FILTER_DEFAULTS } from '../features/catalog/catalogOptions';
 import { filterAndSortAnimals, hasActiveFilters } from '../features/catalog/catalogQuery';
 import { useCatalogParams } from '../features/catalog/useCatalogParams';
@@ -50,7 +50,7 @@ export function CatalogPage() {
             <CatalogFilters params={params} onChange={updateParams} />
 
             {isPending || !catalog ? (
-                <CardSkeletonGrid />
+                <CatalogSkeleton />
             ) : (
                 <div ref={resultsRef}>
                     <h2 className="visually-hidden">Results</h2>

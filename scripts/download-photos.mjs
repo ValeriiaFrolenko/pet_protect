@@ -33,7 +33,7 @@ const ANIMALS_DIR = path.join(ROOT, 'public', 'img', 'animals');
 const SEED_PATH = path.join(ROOT, 'supabase', 'seed.sql');
 const UPDATE_SQL_PATH = path.join(ROOT, 'supabase', 'update-photo-urls.sql');
 
-const ANIMAL_MAX_SIDE = 800;
+const ANIMAL_MAX_SIDE = 600;
 
 // source.kind: 'dog' (порода Dog CEO або список порід для перебору; порожнє значення означає
 // випадкову), 'cat' (ідентифікатор породи TheCatAPI; порожнє значення означає випадкову),
@@ -189,7 +189,7 @@ async function findSourceUrl(source) {
 }
 
 async function saveAnimal(animal) {
-  const target = path.join(ANIMALS_DIR, `${animal.slug}.jpg`);
+  const target = path.join(ANIMALS_DIR, `${animal.slug}.webp`);
 
   if (shouldSkip(animal.slug, await exists(target))) {
     console.log(`skip   ${animal.name}`);
@@ -207,7 +207,7 @@ async function saveAnimal(animal) {
       fit: 'inside',
       withoutEnlargement: true,
     })
-    .jpeg({ quality: 78, mozjpeg: true })
+    .webp({ quality: 78 })
     .toFile(target);
 
   console.log(`ok     ${animal.name}`);
@@ -232,7 +232,7 @@ async function patchSeed() {
       continue;
     }
 
-    seed = seed.replace(pattern, `$1'/img/animals/${animal.slug}.jpg'`);
+    seed = seed.replace(pattern, `$1'/img/animals/${animal.slug}.webp'`);
   }
 
   await writeFile(SEED_PATH, seed, 'utf8');
@@ -243,7 +243,7 @@ async function patchSeed() {
 async function writeUpdateSql() {
   const lines = ANIMALS.map(
     (animal) =>
-      `update public.animals set photo_url = '/img/animals/${animal.slug}.jpg' where name = '${animal.name}';`,
+      `update public.animals set photo_url = '/img/animals/${animal.slug}.webp' where name = '${animal.name}';`,
   );
 
   await writeFile(UPDATE_SQL_PATH, `${lines.join('\n')}\n`, 'utf8');
@@ -260,7 +260,7 @@ async function main() {
       await saveAnimal(animal);
     } catch (error) {
       console.error(`FAILED ${animal.name}: ${error.message}`);
-      failures.push({ file: `public/img/animals/${animal.slug}.jpg`, error });
+      failures.push({ file: `public/img/animals/${animal.slug}.webp`, error });
     }
   }
 

@@ -130,14 +130,43 @@
   }
 }
 
+// Заповнювач картки: розмітка й розміри збігаються зі справжньою карткою, тому текст прозорий, а
+// замість нього видно смуги.
 .skeleton-card {
-  aspect-ratio: 3 / 4;
-  background: v.$color-border;
-  border-radius: v.$radius-sm;
+  pointer-events: none;
   animation: pulse 1.2s ease-in-out infinite alternate;
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
+  }
+
+  .animal-card__photo {
+    background: v.$color-border;
+  }
+
+  .animal-card__name,
+  .animal-card__meta,
+  .status {
+    color: transparent;
+    background: v.$color-border;
+    border-radius: v.$radius-sm;
+  }
+
+  .animal-card__name,
+  .animal-card__meta {
+    margin-inline: auto;
+  }
+
+  .animal-card__name {
+    width: 60%;
+  }
+
+  .animal-card__meta {
+    width: 80%;
+  }
+
+  .status {
+    min-width: 5rem;
   }
 }
 

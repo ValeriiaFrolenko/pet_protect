@@ -12,6 +12,11 @@
   }
 }
 
+// Місце під пагінацію на час завантаження каталогу.
+.pagination--placeholder {
+  min-height: v.$tap-size;
+}
+
 .pagination__gap {
   align-self: center;
   color: v.$color-muted;
