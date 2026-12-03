@@ -4,7 +4,6 @@ import { CardSkeletonGrid } from '../../components/CardSkeletonGrid';
 import { ErrorState } from '../../components/ErrorState';
 import { useAnimals } from '../../hooks/useAnimals';
 import { AnimalCard } from '../animal/AnimalCard';
-import { DraggableCard } from './DraggableCard';
 import { pickFeaturedAnimals } from './homeSelectors';
 
 const FEATURED_COUNT = 4;
@@ -30,9 +29,9 @@ export function FeaturedAnimals() {
             ) : (
                 <ul className="friend-board">
                     {featured.map((animal) => (
-                        <DraggableCard key={animal.id}>
+                        <li key={animal.id} className="friend-board__item">
                             <AnimalCard animal={animal} />
-                        </DraggableCard>
+                        </li>
                     ))}
                 </ul>
             )}
