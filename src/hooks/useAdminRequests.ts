@@ -14,6 +14,7 @@ export function useAdminRequests() {
     return useQuery<AdminAdoptionRequest[], AppError>({
         queryKey: adminRequestsKey,
         queryFn: fetchAdminRequests,
+        staleTime: 0,
     });
 }
 

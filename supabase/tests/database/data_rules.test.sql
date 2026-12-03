@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
-select plan(22);
+select plan(25);
 
 -- Тестові дані. Створюються від імені власника бази, тому RLS не застосовується.
 
@@ -103,6 +103,22 @@ select is(
 -- Скасування заявки робить тварину доступною.
 select pg_temp.login('00000000-0000-0000-0000-00000000000c', 'bob@test.local');
 insert into public.adoption_requests (animal_id) values (900002);
+
+select throws_ok(
+    $$update public.adoption_requests set status = 'cancelled', requester_email = 'fake@test.local'
+      where animal_id = 900002$$,
+    '42501', null, 'the email cannot be changed during cancellation');
+
+select throws_ok(
+    $$update public.adoption_requests set status = 'cancelled', message = 'changed'
+      where animal_id = 900002$$,
+    '42501', null, 'the message cannot be changed during cancellation');
+
+select throws_ok(
+    $$update public.adoption_requests set status = 'cancelled', created_at = now() - interval '1 day'
+      where animal_id = 900002$$,
+    '42501', null, 'the creation date cannot be changed during cancellation');
+
 update public.adoption_requests set status = 'cancelled' where animal_id = 900002;
 
 select is(
