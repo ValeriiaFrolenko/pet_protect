@@ -1,7 +1,7 @@
-import { NotificationBell } from '../notifications/NotificationBell';
-import { AccountMenu } from './AccountMenu';
-import { SignInButton } from './SignInButton';
-import { useAuth } from './useAuth';
+import { NotificationBell } from '../../features/notifications/NotificationBell';
+import { AccountMenu } from '../../features/auth/AccountMenu';
+import { SignInButton } from '../../features/auth/SignInButton';
+import { useAuth } from '../../features/auth/useAuth';
 
 /**
  * Блок користувача в шапці: гість бачить кнопку входу, авторизований користувач бачить сповіщення

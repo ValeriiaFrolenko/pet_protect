@@ -1,5 +1,5 @@
 import type { AnimalListItem } from '../../types/animal';
-import { AnimalCard } from './AnimalCard';
+import { AnimalCard } from '../animal/AnimalCard';
 
 /** Сітка карток тварин. */
 export function CatalogGrid({ animals }: { animals: readonly AnimalListItem[] }) {

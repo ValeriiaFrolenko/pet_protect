@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { useLocation } from 'react-router-dom';
-import { SIDE_NAV } from '../../app/sideNavigation';
+import { SIDE_NAV } from '../sideNavigation';
 import { useStoredFlag } from '../../hooks/useStoredFlag';
 import { SideNavItem } from './SideNavItem';
 

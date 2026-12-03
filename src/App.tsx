@@ -1,5 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
-import { Layout } from './components/layout/Layout';
+import { Layout } from './app/layout/Layout';
 import { RequireAuth } from './features/account/RequireAuth';
 import { AdminLayout } from './features/admin/AdminLayout';
 import { AdminRoute } from './features/admin/AdminRoute';

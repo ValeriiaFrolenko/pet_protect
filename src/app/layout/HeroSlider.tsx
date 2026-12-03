@@ -1,4 +1,4 @@
-import { HERO_SLIDES } from '../../app/heroSlides';
+import { HERO_SLIDES } from '../heroSlides';
 import { useSlider } from '../../hooks/useSlider';
 import { HeroSlideView } from './HeroSlideView';
 import { SliderControls } from './SliderControls';

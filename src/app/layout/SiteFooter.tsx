@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { MAIN_NAV } from '../../app/navigation';
-import { SHELTER } from '../../app/shelter';
+import { MAIN_NAV } from '../navigation';
+import { SHELTER } from '../shelter';
 import { toMailHref, toTelHref } from '../../lib/contacts';
 
 /** Підвал сайту: контакти, години роботи та посилання на розділи. */

@@ -1,9 +1,9 @@
 import { ErrorState } from '../../components/ErrorState';
 import { LoadingState } from '../../components/LoadingState';
+import { NotFound } from '../../components/NotFound';
 import { useAnimal } from '../../hooks/useAnimals';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import { formatAge, formatStatus } from '../../lib/format';
-import { NotFoundPage } from '../../pages/NotFoundPage';
 import { ShareButtons } from '../share/ShareButtons';
 import { AnimalActions } from './AnimalActions';
 
@@ -18,7 +18,7 @@ export function AnimalDetails({ id }: { id: number }) {
 
     if (isError && !animal) {
         if (error.kind === 'not_found') {
-            return <NotFoundPage />;
+            return <NotFound />;
         }
 
         return <ErrorState message={error.message} onRetry={() => void refetch()} />;

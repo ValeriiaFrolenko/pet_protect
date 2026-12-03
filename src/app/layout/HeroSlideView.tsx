@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import type { HeroSlide } from '../../app/heroSlides';
+import type { HeroSlide } from '../heroSlides';
 
 interface HeroSlideViewProps {
     slide: HeroSlide;

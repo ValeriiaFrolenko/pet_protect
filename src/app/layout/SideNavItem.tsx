@@ -1,6 +1,6 @@
 import { useId, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import type { NavItem } from '../../app/navigation';
+import type { NavItem } from '../navigation';
 import { containsActiveItem, isNavItemActive } from '../../lib/navigation';
 
 interface SideNavItemProps {

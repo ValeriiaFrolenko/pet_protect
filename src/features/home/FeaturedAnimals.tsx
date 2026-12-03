@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { CardSkeletonGrid } from '../../components/CardSkeletonGrid';
 import { ErrorState } from '../../components/ErrorState';
 import { useAnimals } from '../../hooks/useAnimals';
-import { AnimalCard } from '../catalog/AnimalCard';
+import { AnimalCard } from '../animal/AnimalCard';
 import { DraggableCard } from './DraggableCard';
 import { pickFeaturedAnimals } from './homeSelectors';
 

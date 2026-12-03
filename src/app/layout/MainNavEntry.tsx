@@ -1,6 +1,6 @@
 import { useId, useState, type FocusEvent } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import type { NavItem } from '../../app/navigation';
+import type { NavItem } from '../navigation';
 import { isNavItemActive } from '../../lib/navigation';
 
 /**

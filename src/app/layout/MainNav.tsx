@@ -1,7 +1,7 @@
 import { useId, useState, type KeyboardEvent, type MouseEvent } from 'react';
 import { useLocation } from 'react-router-dom';
-import { ADMIN_MENU_ITEM, MAIN_NAV } from '../../app/navigation';
-import { SIDE_NAV } from '../../app/sideNavigation';
+import { ADMIN_MENU_ITEM, MAIN_NAV } from '../navigation';
+import { SIDE_NAV } from '../sideNavigation';
 import { useIsAdmin } from '../../hooks/useIsAdmin';
 import { MainNavEntry } from './MainNavEntry';
 import { SideNavItem } from './SideNavItem';

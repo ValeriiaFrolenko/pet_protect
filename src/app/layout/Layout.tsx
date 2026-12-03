@@ -1,9 +1,9 @@
 import { Suspense, useId, useLayoutEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { useStoredFlag } from '../../hooks/useStoredFlag';
-import { UserMenu } from '../../features/auth/UserMenu';
-import { ErrorBoundary } from '../ErrorBoundary';
-import { LoadingState } from '../LoadingState';
+import { UserMenu } from './UserMenu';
+import { ErrorBoundary } from '../../components/ErrorBoundary';
+import { LoadingState } from '../../components/LoadingState';
 import { BannerToggle } from './BannerToggle';
 import { Breadcrumbs } from './Breadcrumbs';
 import { HeroSlider } from './HeroSlider';
